@@ -12,7 +12,7 @@
  *
  * 模式：
  *   --mode=linked（預設）：引用型專案（CDN link / npm import）——寫死品牌色也算違規（該用 var(--…)）
- *   --mode=inline         ：vendored / inline 專案（PrismSGA 類）——允許 #F06000/#D45200
+ *   --mode=inline         ：vendored / inline 專案——允許 #F06000/#D45200
  *                           字面值（由 sd 批次/vendor 管理），其他規則照抓
  * 其他參數：--root=<dir> 掃描起點（預設 cwd）；--exclude=<glob 逗號清單> 追加排除。
  *
