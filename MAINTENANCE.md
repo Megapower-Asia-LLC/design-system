@@ -27,7 +27,7 @@
 ```bash
 node scripts/sync-ds.mjs
 ```
-一個指令完成：重產發布物（`gen-ds.mjs`：ds-bundle、`public/ds/megapower.css` 含 content sha256 指紋、旁路 hash 檔 `megapower.<hash12>.css`——累積保留勿刪、不同步）→ megaweb 模式守門（紅燈即停）→ 同步 design-system 四樣（megapower.css / ds-bundle / CONVENTIONS.md / check-brand 副本）→ design-system 端 `tokens.js` 重生成 + 全套驗證 → 印變更摘要與下一步 git 指令。冪等；**刻意不做 git 操作**（commit/push 是人的煞車點）。design-system 路徑預設 `~/Projects/_Megapower/design-system`，可用 `DS_REPO=…` 覆寫（home 的目錄是小寫 `~/projects`，需帶 `DS_REPO=~/projects/_Megapower/design-system`）。
+一個指令完成：重產發布物（`gen-ds.mjs`：ds-bundle、`public/ds/megapower.css` 含 content sha256 指紋、旁路 hash 檔 `megapower.<hash12>.css`——累積保留勿刪、不同步）→ megaweb 模式守門（紅燈即停）→ 同步 design-system 四樣（megapower.css / ds-bundle / CONVENTIONS.md / check-brand 副本）→ design-system 端 `tokens.js` 重生成 + 全套驗證 → 印變更摘要與下一步 git 指令。冪等；**刻意不做 git 操作**（commit/push 是人的煞車點）。design-system 路徑預設取 megaweb 的同層目錄 `../design-system`，可用 `DS_REPO=…` 覆寫。
 > 只想單跑：`npm run gen:ds`（重產）、`npm run check:brand`（守門）。tokens-app.css 為 opt-in 語意色，刻意不串進門面。
 
 ### Step 3 — 部署 megaweb（會過品牌 gate）

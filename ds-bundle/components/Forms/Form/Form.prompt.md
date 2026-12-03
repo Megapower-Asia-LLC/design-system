@@ -1,6 +1,6 @@
 # Form
 
-群兆表單控件（Phase 4 收編：提煉自 MegaQ / MegaQuotr / servicejdc-fixreq 三方現成實作）。
+群兆表單控件。
 
 - 結構（門面，純橘+灰）：`.form-group`（欄位容器）＞`.form-label` + `.form-input`｜`.form-select`｜`.form-textarea`｜`.form-checkbox` + `.form-hint`（輔助說明）；並排用 `.form-row`（640px 以下自動收合單欄）
 - 錯誤態（opt-in，需另引 `tokens-app.css` + `components-app.css`）：控件加 `--error` modifier（如 `.form-input--error`）+ `.form-error-text` 錯誤訊息
