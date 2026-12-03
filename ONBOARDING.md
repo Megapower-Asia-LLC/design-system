@@ -9,7 +9,7 @@ megaweb（SoT，src/styles/*.css）
   └─ node scripts/sync-ds.mjs（一鍵重產+守門+同步）
        ├─ push master → Cloudflare Pages build（必經 check-brand gate）→ CDN www.megapower.asia/ds/
        └─ design-system repo（配銷層：npm 套件 + ds-bundle + 發版 semver）
-            └─ 下游：MegaQ（npm ^0.x）、AidRadar（bun tag 釘版）、MegaQuotr/PrismSGA（inline）、servicejdc（CDN）
+            └─ 下游：AidRadar（bun tag 釘版）、PrismSGA（inline）、servicejdc（CDN）
 ```
 
 ## 權限清單（接手前確認你有）
@@ -17,7 +17,7 @@ megaweb（SoT，src/styles/*.css）
 | 資源 | 位置 | 誰有權限 |
 |---|---|---|
 | GitHub org `Megapower-Asia-LLC` | megaweb、design-system、servicejdc-fixreq | Aiken（owner）＋ oupaul（Organization Manager，org 層級管理權限——可存取 org 下所有 repo、merge PR、改設定） |
-| GitHub 個人 `aiken884` | MegaQ、aidradar、MegaQuotr、PrismSGA | Aiken（⚠ 個人帳號，oupaul 無 org 級權限；緊急需個別加協作者） |
+| GitHub 個人 `aiken884` | aidradar、PrismSGA | Aiken（⚠ 個人帳號，oupaul 無 org 級權限；緊急需個別加協作者） |
 | Cloudflare 帳號（Pages 專案 `megaweb`，網域 `megapower-website.pages.dev`） | account id `d6b65fd57859c2150d86f45f4269cc78` | Aiken（**刻意不交接**——CDN 檔案全在 megaweb repo git，緊急重建走下方「Cloudflare 帳號不可用」路徑，不需進入此帳號） |
 | DNS（www.megapower.asia） | Azure DNS（公司政策，不在 Cloudflare） | Aiken |
 | logo 向量原檔 | OneDrive 群兆 `行銷相關/Logo/`＋repo `brand-source/` 備援 | 公司 OneDrive 成員 |
