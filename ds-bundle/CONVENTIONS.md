@@ -137,7 +137,7 @@
 
 - **收編條件（兩者皆滿足才收）**：≥2 個下游重複自造，且涉及品牌面（色彩／字體／焦點／狀態語言）。
 - **不收編清單（佈局屬專案層，統一成本高於各自維護）**：navbar、app-shell/app-layout、modal、pagination、empty-state、utility spacing class（用 `--space-*` token 排版，不提供 `.mt-2` 類 utility）。
-- **候選觀察區（已見自造訊號、未達門檻）**：`.table`（MegaQ `.table` vs MegaQuotr `.data-table`，命名未收斂）、`.toast`（僅 MegaQuotr 一家成形）。第二個下游出現成形實作時再收。
+- **候選觀察區（已見自造訊號、未達門檻）**：目前不列候選。原 `.table`、`.toast` 的觀察依據來自 MegaQ、MegaQuotr 兩個下游，兩者已於 2026-12-03 封存退役；現行下游出現成形實作時重新起算。
 
 ## 真相位置
 
