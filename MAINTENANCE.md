@@ -58,9 +58,9 @@ gh release create "$V" --generate-notes --notes "CDN 內容指紋：content sha2
 
 **下游 npm 消費專案治理範本（一次性設定，寫進各專案）**：
 - npm 專案依賴字串用 semver range：`"@megapower/design-tokens": "github:Megapower-Asia-LLC/design-system#semver:^0.3"`（`npm update` 只升相容版，不再直接吃 main HEAD）
-- **bun 專案（如 AidRadar）不支援 `#semver:` 協定**（實測 404）——改嚴格 tag 釘版 `github:Megapower-Asia-LLC/design-system#v0.3.0`，升級時手動改 tag
+- **bun 專案不支援 `#semver:` 協定**（實測 404）——改嚴格 tag 釘版 `github:Megapower-Asia-LLC/design-system#v0.3.0`，升級時手動改 tag
 - **lockfile 必須 commit**、CI/部署一律 `npm ci`（bun 用 `bun install --frozen-lockfile`），否則釘版治理破功
-- 現況：AidRadar＝`#v0.3.0`（bun）。⚠ 發 minor 時本清單、README 安裝示例、全域 ~/.claude/CLAUDE.md 快速指引三處版本字串一併更新
+- 現況：目前沒有 npm／bun 下游（2026-12-03 查證）。⚠ 日後有 npm／bun 下游時，發 minor 要把本清單、README 安裝示例、全域 ~/.claude/CLAUDE.md 快速指引三處版本字串一併更新
 
 ### Step 5 — inline 專案半自動跟上
 PrismSGA、報價單模板（PDF/DOCX 無法引用外部），用批次替換（`sd`）：
@@ -83,14 +83,13 @@ fd -e html -e css -e py . ~/Projects/PrismSGA -E .venv -x sd '#F06000' '#新色'
 | 專案 | 接入方式 | repo（分支） |
 |---|---|---|
 | megaweb | 來源本身 | `Megapower-Asia-LLC/megaweb` (master) |
-| AidRadar | npm 套件（bun 專案，嚴格 tag 釘版 `#v0.4.0`——bun 不支援 `#semver:`；minor 發版不自動拉入，升版改 tag 時才需驗收） | `aiken884/aidradar` (main) |
 | PrismSGA | inline（`sd` 批次）→ 待升級 vendoring `--inline` | `aiken884/PrismSGA` (main) |
 | servicejdc-fixreq | 引用官網 CDN（Aiken 2026-06-26 拍板：megapower.asia 為自家官網、token 走 fragment 已保證安全，自託管理由弱化） | `Megapower-Asia-LLC/servicejdc-fixreq` |
 | linedb（LINE 對話備份 dashboard，2026-08-14 接入） | vendoring（§7 官方腳本；「資料不出裝置」離線需求、CSP self-only；驗收/上線以 vendor.lock.json 的 `bodyHash12` 與發布指紋對帳） | 本機專案（不上 GitHub） |
 
 > **§7 vendoring 適用對象**：真正不能連外者——PrismSGA（PSI 效能）、PDF/DOCX/XLSX（離線文件）、linedb（資料不出裝置）。servicejdc 雖含敏感 token 但因 megapower.asia 屬自家網域、改採引用官網，非 vendoring 消費者。
 >
-> **已退役**：MegaQ 與 MegaQuotr（原 quotr-py）已於 2026-12-03 封存退役（Forgejo `aiken/MegaQ`、`aiken/MegaQuotr`，唯讀），不再是下游；原列於此的兩者語意色待收編事項隨之取消。
+> **已退役**：MegaQ 與 MegaQuotr（原 quotr-py）已於 2026-12-03 封存退役（Forgejo `aiken/MegaQ`、`aiken/MegaQuotr`，唯讀），不再是下游；原列於此的兩者語意色待收編事項隨之取消。AidRadar 已改用 veva-design，不再是本系統的下游（2026-12-03 查證）。
 
 ## 5. 重要約定
 - **誠信**：品牌主色 `#F06000` 是官方 logo 色（2026-05 拍板）。不是 Tailwind 的 `#F97316`。
