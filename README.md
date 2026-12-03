@@ -1,6 +1,7 @@
 # 群兆設計系統使用指南 (Megapower Design System)
 
 群兆官方視覺設計系統。一行引用，任何專案即套群兆品牌。
+適用範圍：公司專案與對外產出必須使用本系統；Aiken 個人專案改用 veva-design。
 權威來源：`megaweb/src/styles/*.css`（請勿在各專案複製，改用引用，避免走鐘）。
 
 > 維護品牌（改色 / 加資產 / 同步各專案）請見 **[MAINTENANCE.md](MAINTENANCE.md)**。

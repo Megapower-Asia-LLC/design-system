@@ -1,6 +1,7 @@
 # 群兆設計系統維護 SOP
 
 > 這份給「**維護品牌**」的人。只想「用品牌」看 [README](README.md)；想懂設計慣例看 [CONVENTIONS](CONVENTIONS.md)。
+> 適用範圍：公司專案與對外產出必須使用本系統；Aiken 個人專案改用 veva-design。
 
 ## 1. 系統怎麼運作（先讀這個）
 
@@ -26,7 +27,7 @@
 ```bash
 node scripts/sync-ds.mjs
 ```
-一個指令完成：重產發布物（`gen-ds.mjs`：ds-bundle、`public/ds/megapower.css` 含 content sha256 指紋、旁路 hash 檔 `megapower.<hash12>.css`——累積保留勿刪、不同步）→ megaweb 模式守門（紅燈即停）→ 同步 design-system 四樣（megapower.css / ds-bundle / CONVENTIONS.md / check-brand 副本）→ design-system 端 `tokens.js` 重生成 + 全套驗證 → 印變更摘要與下一步 git 指令。冪等；**刻意不做 git 操作**（commit/push 是人的煞車點）。design-system 路徑預設 `~/Projects/_Megapower/design-system`，可用 `DS_REPO=…` 覆寫。
+一個指令完成：重產發布物（`gen-ds.mjs`：ds-bundle、`public/ds/megapower.css` 含 content sha256 指紋、旁路 hash 檔 `megapower.<hash12>.css`——累積保留勿刪、不同步）→ megaweb 模式守門（紅燈即停）→ 同步 design-system 四樣（megapower.css / ds-bundle / CONVENTIONS.md / check-brand 副本）→ design-system 端 `tokens.js` 重生成 + 全套驗證 → 印變更摘要與下一步 git 指令。冪等；**刻意不做 git 操作**（commit/push 是人的煞車點）。design-system 路徑預設 `~/Projects/_Megapower/design-system`，可用 `DS_REPO=…` 覆寫（home 的目錄是小寫 `~/projects`，需帶 `DS_REPO=~/projects/_Megapower/design-system`）。
 > 只想單跑：`npm run gen:ds`（重產）、`npm run check:brand`（守門）。tokens-app.css 為 opt-in 語意色，刻意不串進門面。
 
 ### Step 3 — 部署 megaweb（會過品牌 gate）
@@ -38,7 +39,7 @@ git push        # Cloudflare Pages 自動部署
 → **部署必經品牌 gate**：Pages build command 是 `npm run build`，其中前置 `check-brand.mjs`——衍生檔不一致、WCAG 不達標、走鐘色、ds-bundle 損毀都會讓 build 失敗、**不更新 CDN**（PR/push 另有 GitHub Actions `brand-check` 先行提示）。gate 綠、部署完成後，純靜態頁 / 任何 link CDN 的即生效。
 
 ### Step 4 — design-system 發版（檔案同步已由 Step 2 的 sync-ds 完成）
-`cd ../design-system`（工作正本一律在 `~/Projects/_Megapower/` 下）。檔案（megapower.css / ds-bundle / CONVENTIONS.md / check-brand 副本 / `tokens.js`）已由 sync-ds 同步、重生成並全套驗證；`tokens.js` 為生成物勿手改，語意色刻意不進 `tokens.js`（opt-in、CSS-only）。`package.json` 的 `exports` 為一次性設定，新增子路徑時才動。手動單跑驗證：`node scripts/check-brand.mjs && node scripts/build-tokens.mjs --check`。
+`cd ../design-system`（home 工作正本在 `~/projects/_Megapower/` 下）。檔案（megapower.css / ds-bundle / CONVENTIONS.md / check-brand 副本 / `tokens.js`）已由 sync-ds 同步、重生成並全套驗證；`tokens.js` 為生成物勿手改，語意色刻意不進 `tokens.js`（opt-in、CSS-only）。`package.json` 的 `exports` 為一次性設定，新增子路徑時才動。手動單跑驗證：`node scripts/check-brand.mjs && node scripts/build-tokens.mjs --check`。
 
 **接著發版（semver，勿跳過）**——下游靠 tag 釘版與回滾。⚠ main 強制 PR：**一律在分支上操作**（在 main 直接照打會被 ruleset 拒 push、留下待清理的本地 commit/tag）；`npm version` 用 `--no-git-tag-version`、tag 手動打並**單獨推**（lightweight tag 不會被 `--follow-tags` 帶上）：
 ```bash
@@ -63,9 +64,9 @@ gh release create "$V" --generate-notes --notes "CDN 內容指紋：content sha2
 - 現況：目前沒有 npm／bun 下游（2026-12-03 查證）。⚠ 日後有 npm／bun 下游時，發 minor 要把本清單、README 安裝示例、全域 ~/.claude/CLAUDE.md 快速指引三處版本字串一併更新
 
 ### Step 5 — inline 專案半自動跟上
-PrismSGA、報價單模板（PDF/DOCX 無法引用外部），用批次替換（`sd`）：
+inline 專案與報價單模板（PDF/DOCX 無法引用外部），用批次替換（`sd`）：
 ```bash
-fd -e html -e css -e py . ~/Projects/PrismSGA -E .venv -x sd '#F06000' '#新色'
+fd -e html -e css -e py . <專案目錄> -E .venv -x sd '#F06000' '#新色'
 ```
 改完各自 commit + push（commit email 見 §5）。
 
@@ -83,18 +84,18 @@ fd -e html -e css -e py . ~/Projects/PrismSGA -E .venv -x sd '#F06000' '#新色'
 | 專案 | 接入方式 | repo（分支） |
 |---|---|---|
 | megaweb | 來源本身 | `Megapower-Asia-LLC/megaweb` (master) |
-| PrismSGA | inline（`sd` 批次）→ 待升級 vendoring `--inline` | `aiken884/PrismSGA` (main) |
 | servicejdc-fixreq | 引用官網 CDN（Aiken 2026-06-26 拍板：megapower.asia 為自家官網、token 走 fragment 已保證安全，自託管理由弱化） | `Megapower-Asia-LLC/servicejdc-fixreq` |
-| linedb（LINE 對話備份 dashboard，2026-08-14 接入） | vendoring（§7 官方腳本；「資料不出裝置」離線需求、CSP self-only；驗收/上線以 vendor.lock.json 的 `bodyHash12` 與發布指紋對帳） | 本機專案（不上 GitHub） |
 
-> **§7 vendoring 適用對象**：真正不能連外者——PrismSGA（PSI 效能）、PDF/DOCX/XLSX（離線文件）、linedb（資料不出裝置）。servicejdc 雖含敏感 token 但因 megapower.asia 屬自家網域、改採引用官網，非 vendoring 消費者。
+> **§7 vendoring 適用對象**：真正不能連外者——PDF/DOCX/XLSX（離線文件）；上表目前沒有以 vendoring 接入的程式專案。servicejdc 雖含敏感 token 但因 megapower.asia 屬自家網域、改採引用官網，非 vendoring 消費者。
+>
+> **移出下游**：PrismSGA 與 linedb 自 2026-12-03 起歸為個人專案，應改用 veva-design；其程式尚未在本次改動中遷移。
 >
 > **已退役**：MegaQ 與 MegaQuotr（原 quotr-py）已於 2026-12-03 封存退役（Forgejo `aiken/MegaQ`、`aiken/MegaQuotr`，唯讀），不再是下游；原列於此的兩者語意色待收編事項隨之取消。AidRadar 已改用 veva-design，不再是本系統的下游（2026-12-03 查證）。
 
 ## 5. 重要約定
 - **誠信**：品牌主色 `#F06000` 是官方 logo 色（2026-05 拍板）。不是 Tailwind 的 `#F97316`。
 - **字體**：system font stack，不要加回 web font（PSI 效能）。
-- **PrismSGA 不 link 外部 CSS**：它是 PSI 評分產品，外部 request 會傷自己的分數，故維持 inline。
+- **PSI 敏感頁面不 link 外部 CSS**：外部 request 會傷 PSI 分數（例如以 PSI 評分為產品的網站），這類頁面維持 inline。
 - **GitHub push**：commit email 用 `191950007+aiken884@users.noreply.github.com`（帳號開了 email privacy，用真實 email 會被拒 push）。
 - **CSS 與 JS 是兩份**：改色記得同步 `megapower.css`（CSS）與 `tokens.js`（JS，含 `statusColor`）。
 - **狀態語言**：狀態進度（處理中/已結案/取消）一律用 `.status` + `--color-status-*`（橘+灰+icon）；品牌橘對白 3.29:1（小字 fail AA），橘只進 icon，文字走深灰。
