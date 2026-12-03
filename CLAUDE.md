@@ -1,30 +1,16 @@
 # CLAUDE.md
 
-## 跨專案聯絡指揮塔 / 其他專案 agent
-
-需要聯絡其他專案的指揮塔或 agent（例如回報進度、任務交接、詢問問題）時，先查閱 herdr-bridge 指揮塔維護的三層通訊架構使用指南：
-
-```bash
-remagraph search --project herdr-bridge --task-id herdr-bridge-three-channel-usage-guide
-# 或用跨專案標籤查：
-remagraph search --cross-project-label topic:how-to-contact-tower
-```
-
-指南涵蓋以下管道的使用時機與範例：
-
-- **Primary**：`remagraph store` / `search`（非同步、持久，任何裝有 remagraph CLI 的 agent 都能用）
-- **Secondary**：ACP `dispatch_with_memory_confirm`（herdr-bridge 內部 API，一般用不到）
-- **Tertiary**：side-channel `/tmp/tower-reports.sock`（僅限被指揮塔明確派工、拿到 report_sock 路徑者使用）
-- **即時互動**：`herdr pane send-text`（送出後務必驗證真的送達，不能假設成功）
-
-
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 群兆視覺設計系統（Megapower Design System）的**發布產物 repo**。純 CSS（CSS 變數 token + BEM class）+ JS token 匯出，零框架、零 build、零測試。
 
+## 適用範圍
+
+本系統供公司使用：群兆的公司專案與對外產出必須用本設計系統；Aiken 個人專案改用 veva-design（`~/projects/veva-design`）。
+
 ## 最重要的事：這個 repo 是下游，不是真相來源
 
-**單一權威來源（SoT）是 `megaweb` repo 的 `src/styles/*.css`**（Mac 工作正本並列於 `~/Projects/_Megapower/megaweb`；雙 checkout 收斂見 MAINTENANCE）。本 repo 的 `megapower.css`、`ds-bundle/`、`CONVENTIONS.md` 全都是從 megaweb **產生／複製**而來。
+**單一權威來源（SoT）是 `megaweb` repo 的 `src/styles/*.css`**（home 工作正本並列於 `~/projects/_Megapower/megaweb`）。本 repo 的 `megapower.css`、`ds-bundle/`、`CONVENTIONS.md` 全都是從 megaweb **產生／複製**而來。
 
 - **不要手改** `megapower.css`、`ds-bundle/_ds_bundle.css`、`ds-bundle/tokens/tokens.css`、`CONVENTIONS.md`——它們是衍生檔，下次同步會被覆蓋。要改品牌，改 megaweb SoT 再依 `MAINTENANCE.md` 流程同步回來。
 - 各專案應「引用」品牌（CDN link 或 npm 套件），絕不「複製」色碼。各專案寫死顏色＝品牌走鐘。
