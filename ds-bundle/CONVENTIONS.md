@@ -133,6 +133,18 @@
 
 **列印**：一律回 light（`@media print` unlayered token 重設，含手動 `data-theme="dark"` 情境）。
 
+## 列印／PDF 報告文件 `document.css`（opt-in，0.6.0）
+
+給評估報告、架構說明等 A4 列印文件。載入順序：`megapower.css` →（要用語意色摘要卡才加）`tokens-app.css` → `document.css`；`<html data-theme="light">`；用 Edge／Chrome 列印成 PDF。頁尾文件標題用 `<style>@page { @bottom-center { content: "文件標題"; } }</style>` 帶入。範例見 design-system repo 的 `examples/document-report*.html`。
+
+| 固定（品牌與整體結構） | 可自由組合（皆為可選修飾 class，可混搭） |
+|---|---|
+| 企業色：橘 `--color-primary` 與設計系統深淺灰 token（顏色一律取自現有 token，不另創色碼、不寫死色碼） | 色塊：`.doc-summary__item--accent｜soft｜outline｜accent-bar`，另有 `--success｜info｜warning｜danger`（需另引 tokens-app.css） |
+| 頁首：`.doc-header`（logo＋公司名＋英文名與標語＋右側文件類型日期）；每頁重複版 `.doc-header--running` 包在 `.doc-frame` 的 `<thead>` | 表格樣式：`.doc-table` 加 `--dark｜accent｜striped｜labeled` 任意組合 |
+| 頁尾：`@page` 三欄（左公司名、中文件標題、右頁碼），字級約 7.5pt | 摘要卡：`.doc-summary`（預設 4 欄，`--cols-2｜cols-3`）與其排法 |
+| 封面有無：整體結構二選一——無封面時 `.doc-title` 接在頁首下方；有封面時用 `.doc-cover` 自成一頁 | 章節標題：`.doc-heading` 加 `--bar`（橘色短色條）或 `--rule`（底線）；編號寫在 `.doc-heading__no`（「01｜」「一、」或不編號） |
+| 橘只做圖形（色條、圓點、框線、底色），文字走深灰 | 其他元件：`.doc-info`、`.doc-tag`、`.doc-list`、`.doc-mark`、`.doc-code`、`.doc-note`、`.doc-license`（授權句放在文末） |
+
 ## 元件收編準則（給維護者與 agent 的決策規則）
 
 - **收編條件（兩者皆滿足才收）**：≥2 個下游重複自造，且涉及品牌面（色彩／字體／焦點／狀態語言）。

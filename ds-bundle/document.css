@@ -1,0 +1,260 @@
+/* ============================================================
+   Document — 列印／PDF 報告文件樣式（opt-in，非品牌門面；0.6.0）
+   用法：<html data-theme="light"> 並依序載入 megapower.css → document.css；
+   用 Chromium（Edge／Chrome）列印成 PDF，A4。
+   語意色摘要卡（--success／--info／--warning／--danger）另需 tokens-app.css。
+
+   固定（品牌與整體結構）：
+   - 企業色：橘（--color-primary）與設計系統深淺灰 token；顏色一律 var(--…)，不寫死色碼
+   - 整體結構：頁首（.doc-header）、頁尾（@page 三欄）、封面有無（.doc-cover 可選）
+   - 橘做圖形（色條、圓點、框線、底色），文字走深灰（對白 3.29:1，小字不過 AA）
+   自由組合（皆為可選修飾 class，可混搭）：
+   - 色塊（.doc-summary__item--*）、表格樣式（.doc-table--*）、章節標題樣式（.doc-heading--*）、
+     章節編號寫法（「01｜」或「一、」，寫在 .doc-heading__no 內）、摘要卡欄數與排法
+   ============================================================ */
+@layer mp-tokens, mp-components;
+
+/* 頁面：A4、邊界、三欄頁尾（左：公司名、中：文件標題、右：頁碼）。
+   中欄文件標題由各文件自行提供：<style>@page { @bottom-center { content: "文件標題"; } }</style>
+   （Chromium 不支援以 var() 或 string-set 帶入頁尾文字）。 */
+@page {
+  size: A4;
+  margin: 16mm 16mm 20mm;
+  @bottom-left {
+    content: "群兆資訊有限公司";
+    font: 600 7.5pt var(--font-sans);
+    color: var(--color-text-muted);
+    vertical-align: top;
+    padding-top: 4mm;
+  }
+  @bottom-center {
+    font: 600 7.5pt var(--font-sans);
+    color: var(--color-text-muted);
+    vertical-align: top;
+    padding-top: 4mm;
+  }
+  @bottom-right {
+    content: "第 " counter(page) " 頁";
+    font: 600 7.5pt var(--font-sans);
+    color: var(--color-text-muted);
+    vertical-align: top;
+    padding-top: 4mm;
+  }
+}
+
+@layer mp-components {
+
+.doc {
+  font-size: 10pt;
+  line-height: 1.7;
+  color: var(--color-text);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.doc p { margin: 0 0 var(--space-2); }
+.doc strong { font-weight: 700; }
+
+/* === 頁首 === */
+.doc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-bottom: var(--space-2);
+  border-bottom: 2px solid var(--color-primary);
+  margin-bottom: var(--space-6);
+}
+.doc-header__brand { display: flex; align-items: center; gap: var(--space-2); }
+.doc-header__logo { height: 14mm; width: auto; }
+.doc-header__company { font-size: 14pt; font-weight: 700; line-height: 1.2; }
+.doc-header__divider { width: 3px; align-self: stretch; margin-block: 2px; background: var(--color-primary); }
+.doc-header__en { font-size: 11pt; font-weight: 700; line-height: 1.2; }
+.doc-header__tagline { font-size: 7.5pt; font-weight: 600; color: var(--color-text-muted); line-height: 1.2; }
+.doc-header__meta { font-size: 8.5pt; font-weight: 700; color: var(--color-text-muted); text-align: right; white-space: nowrap; }
+
+/* 每頁重複（細線版）：把整份內容包進 <table class="doc-frame">，頁首放 <thead>、內容放 <tbody>，
+   列印時頁首於每頁頂端重複並自動讓出空間（Chromium 的 position:fixed 無法畫進頁面邊界，故用 thead）。 */
+.doc-frame { width: 100%; border-collapse: collapse; }
+.doc-frame > thead { display: table-header-group; }
+.doc-frame > thead > tr > td, .doc-frame > tbody > tr > td { padding: 0; vertical-align: top; }
+.doc-header--running {
+  margin-bottom: var(--space-4);
+  padding-bottom: 2mm;
+  border-bottom: 1px solid var(--color-border);
+}
+.doc-header--running .doc-header__logo { height: 9mm; }
+.doc-header--running .doc-header__company { font-size: 10pt; }
+.doc-header--running .doc-header__en { font-size: 8.5pt; }
+.doc-header--running .doc-header__tagline { font-size: 6pt; }
+
+/* === 文件標題區（無封面時直接放在頁首下方）=== */
+.doc-title { margin-bottom: var(--space-4); }
+.doc-title__eyebrow {
+  display: inline-block;
+  margin: 0 0 var(--space-2);
+  padding-left: var(--space-2);
+  border-left: 4px solid var(--color-primary);
+  font-size: 9pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.doc-title__heading { margin: 0; font-size: 21pt; line-height: 1.3; }
+.doc-title__subtitle { margin: var(--space-2) 0 0; font-size: 10.5pt; color: var(--color-text-muted); }
+
+/* === 獨立封面（可選）：自成一頁，之後換頁 === */
+.doc-cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 215mm;
+  break-after: page;
+  page-break-after: always;
+}
+.doc-cover .doc-title__heading { font-size: 28pt; }
+.doc-cover .doc-title__subtitle { font-size: 12pt; }
+.doc-cover .doc-info { margin-top: var(--space-8); }
+
+/* === 資訊表（label／value 成對；預設 2 組並排）=== */
+.doc-info {
+  display: grid;
+  grid-template-columns: 22mm 1fr 22mm 1fr;
+  margin: 0 0 var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+  font-size: 9pt;
+}
+.doc-info dt, .doc-info dd {
+  margin: 0;
+  padding: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+.doc-info dt { background: var(--color-bg-soft); font-weight: 700; }
+.doc-info dd { font-weight: 600; }
+/* 單欄、無底色（label 在左、內容在右） */
+.doc-info--plain { grid-template-columns: 22mm 1fr; font-size: 10pt; border-bottom: 0; }
+.doc-info--plain dt, .doc-info--plain dd { background: none; border-top: 0; padding-block: 3px; }
+.doc-info--plain dt { color: var(--color-text-muted); }
+
+/* === 章節標題（編號寫在 .doc-heading__no，例如「01｜」或「一、」）=== */
+.doc-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 0;
+  margin: var(--space-6) 0 var(--space-4);
+  font-size: 13pt;
+  line-height: 1.3;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+.doc-heading__no { margin-right: 0.2em; font-weight: 700; }
+/* 橘色短色條 */
+.doc-heading--bar { padding: 2px 0 2px var(--space-2); border-left: 5px solid var(--color-primary); }
+/* 底線 */
+.doc-heading--rule { padding-bottom: var(--space-2); border-bottom: 2px solid var(--color-primary); }
+
+/* === 摘要卡（欄數可選；每張卡的底色可選）=== */
+.doc-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  margin: 0 0 var(--space-4);
+}
+.doc-summary--cols-2 { grid-template-columns: repeat(2, 1fr); }
+.doc-summary--cols-3 { grid-template-columns: repeat(3, 1fr); }
+.doc-summary__item {
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-bg-soft);
+  font-size: 9.5pt;
+  break-inside: avoid;
+}
+.doc-summary__title { margin: 0 0 2px; font-size: 12pt; font-weight: 700; }
+.doc-summary__item p { margin: 0; }
+.doc-summary__item--accent  { background: var(--color-primary-soft-bg); }
+.doc-summary__item--soft    { background: var(--color-bg-soft); }
+.doc-summary__item--outline { background: var(--color-bg); border: 1px solid var(--color-border); }
+.doc-summary__item--accent-bar { border-top: 3px solid var(--color-primary); }
+/* 語意色底（需另引 tokens-app.css）；文字維持深灰 */
+.doc-summary__item--success { background: var(--color-success-tint); }
+.doc-summary__item--info    { background: var(--color-info-tint); }
+.doc-summary__item--warning { background: var(--color-warning-tint); }
+.doc-summary__item--danger  { background: var(--color-danger-tint); }
+
+/* === 表格（表頭樣式可選：--dark／--accent／預設淺灰）=== */
+.doc-table {
+  width: 100%;
+  margin: 0 0 var(--space-4);
+  border-collapse: collapse;
+  font-size: 9pt;
+  text-align: left;
+}
+.doc-table th, .doc-table td {
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: top;
+}
+.doc-table thead th { background: var(--color-bg-soft); font-weight: 700; border-bottom: 2px solid var(--color-text-muted); }
+.doc-table tr { break-inside: avoid; page-break-inside: avoid; }
+.doc-table thead { display: table-header-group; }  /* 跨頁重複表頭 */
+.doc-table th[scope="row"] { font-weight: 700; white-space: nowrap; }
+/* 深色表頭 */
+.doc-table--dark thead th { background: var(--color-surface-inverse); color: #fff; border-bottom: 0; }
+/* 橘色表頭：淡橘底 + 橘色粗框線（橘為圖形，文字維持深灰） */
+.doc-table--accent thead th {
+  background: var(--color-primary-soft-bg);
+  border-top: 3px solid var(--color-primary);
+  border-bottom: 3px solid var(--color-primary);
+}
+/* 斑馬紋 */
+.doc-table--striped tbody tr:nth-child(even) > * { background: var(--color-bg-soft); }
+/* 左欄標籤（灰底） */
+.doc-table--labeled tbody th { background: var(--color-bg-soft); }
+/* 序號欄：橘色圓點前綴在文字旁，數字本身走深灰 */
+.doc-table__no { width: 12mm; text-align: center; font-weight: 700; }
+
+/* === 小標籤（分類，非狀態）=== */
+.doc-tag {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-soft);
+  font-size: 8pt;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.doc-tag--accent { background: var(--color-primary-soft-bg); border-color: var(--color-primary); }
+
+/* === 條列、強調、程式碼、註腳、授權句 === */
+.doc-list { margin: 0 0 var(--space-4); padding: 0; list-style: none; }
+.doc-list > li { position: relative; padding-left: 1.2em; margin-bottom: var(--space-2); }
+.doc-list > li::before {
+  content: "";
+  position: absolute;
+  left: 0.15em;
+  top: 0.65em;
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+}
+/* 待確認等標記：淡橘底 + 橘虛底線，文字深灰 */
+.doc-mark {
+  padding: 0 2px;
+  background: var(--color-primary-soft-bg);
+  border-bottom: 2px dotted var(--color-primary);
+  font-weight: 700;
+}
+.doc-code {
+  margin: 0 0 var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-left: 3px solid var(--color-primary);
+  background: var(--color-bg-soft);
+  font: 600 8pt/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.doc-note { margin: 0 0 var(--space-4); font-size: 8.5pt; color: var(--color-text-muted); }
+.doc-license { margin: var(--space-6) 0 0; font-size: 7.5pt; color: var(--color-text-muted); }
+
+} /* end @layer mp-components */
