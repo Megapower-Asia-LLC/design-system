@@ -7,9 +7,8 @@
 <link rel="stylesheet" href="../megapower.css">
 <link rel="stylesheet" href="../ds-bundle/tokens/tokens-app.css">
 <link rel="stylesheet" href="../ds-bundle/document.css">
-<style>@page { @bottom-center { content: "示範報告（無封面版）"; } }
-/* 授權句＝最後一頁三欄頁尾之下（頁尾中欄兩行：文件標題＋授權句） */
-@page doc-end { @bottom-center { content: "示範報告（無封面版）\A 本文件以 CC BY-SA 4.0 授權，商標及第三人內容除外。"; } }</style>
+<style>/* 授權句＝最後一頁頁碼之下的最後一行（開頭 \A 讓它落在第二行） */
+@page doc-end { @bottom-center { content: "\A 本文件以 CC BY-SA 4.0 授權，商標及第三人內容除外。"; } }</style>
 </head>
 <body class="doc">
 <header class="doc-header">
@@ -22,7 +21,7 @@
       <span class="doc-header__tagline">IT Services, Solutions &amp; Outsourcing</span>
     </span>
   </div>
-  <div class="doc-header__meta">現況評估報告｜2026 年 12 月</div>
+  <div class="doc-header__meta">示範公司 現況評估報告</div>
 </header>
 
 <div class="doc-title">
