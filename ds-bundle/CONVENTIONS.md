@@ -133,18 +133,20 @@
 
 **列印**：一律回 light（`@media print` unlayered token 重設，含手動 `data-theme="dark"` 情境）。
 
-## 列印／PDF 報告文件 `document.css`（opt-in，0.6.2）
+## 列印／PDF 報告文件 `document.css`（opt-in，0.6.3）
 
 給評估報告、架構說明等 A4 列印文件。載入順序：`megapower.css` →（要用語意色摘要卡才加）`tokens-app.css` → `document.css`；`<html data-theme="light">`；用 Edge／Chrome 列印成 PDF。文件標題寫在頁首右側槽（`.doc-header__meta`），頁尾只有右下頁碼。範例見 design-system repo 的 `examples/document-report*.html`。
 
 | 固定（品牌與整體結構） | 可自由組合（皆為可選修飾 class，可混搭） |
 |---|---|
 | 企業色：橘 `--color-primary` 與設計系統深淺灰 token（顏色一律取自現有 token，不另創色碼、不寫死色碼） | 色塊：`.doc-summary__item--accent｜soft｜outline｜accent-bar`，另有 `--success｜info｜warning｜danger`（需另引 tokens-app.css）；報價單六色 `--tint-peach｜green｜blue｜cyan｜purple｜gray`（token `--doc-tint-*` 定義於 document.css，色碼只寫在那一處；如四色並排＝peach｜green｜blue｜purple 搭 `.doc-summary`） |
-| 頁首：`.doc-header`（左：logo＋公司名＋英文名與標語；右上 `.doc-header__meta` 放文件標題，文字由文件自己寫）；每頁重複版 `.doc-header--running` 包在 `.doc-frame` 的 `<thead>` | 表格樣式：`.doc-table` 加 `--dark｜accent｜striped｜labeled` 任意組合；`--labeled`＝報價單式左欄標籤（`th scope="row"` 灰底 `--doc-tint-gray`、粗體、列間細線與小留白縫），可省略 `<thead>` |
+| 頁首：`.doc-header`（左：logo＋公司名＋英文名與標語；右上 `.doc-header__meta` 放文件標題，文字由文件自己寫；`--running` 版右上標題與左側橫條靠下對齊）；每頁重複版 `.doc-header--running` 包在 `.doc-frame` 的 `<thead>` | 表格樣式：`.doc-table` 加 `--dark｜accent｜striped｜labeled` 任意組合；`--labeled`＝報價單式左欄標籤（`th scope="row"` 灰底 `--doc-tint-gray`、粗體、列間細線與小留白縫），可省略 `<thead>` |
 | 頁尾：`@page` 只留右下「第 N 頁」（約 7.5pt），不再有左下公司名與中央標題 | 摘要卡：`.doc-summary`（預設 4 欄，`--cols-2｜cols-3`）與其排法 |
-| 封面有無：整體結構二選一——無封面時 `.doc-title` 接在頁首下方；有封面時用 `.doc-cover` 自成一頁，或舊式封面 `.doc-cover.doc-cover--old`（左上 logo、橘色短色條 `.doc-cover__bar`、大標題、灰副標、底部資訊列 `.doc-cover__meta`；放在 `.doc-frame` 之外，無頁首、無頁尾與頁碼） | 章節標題：`.doc-heading` 加 `--bar`（橘色短色條）或 `--rule`（底線）；編號寫在 `.doc-heading__no`（「01｜」「一、」或不編號） |
+| 封面有無：整體結構二選一——無封面時 `.doc-title` 接在頁首下方；有封面時用 `.doc-cover` 自成一頁，或舊式封面 `.doc-cover.doc-cover--old`（左上 logo、垂直橘色粗直條 `.doc-cover__bar`（在標題與副標左側、與兩者等高，標記為 `.doc-cover__main` 內「bar＋一個包標題與副標的 div」）、大標題、灰副標、底部資訊列 `.doc-cover__meta`（灰線水平置中、資訊列與灰線左端對齊）；放在 `.doc-frame` 之外，無頁首、無頁尾與頁碼） | 章節標題：`.doc-heading` 加 `--bar`（橘色短色條）或 `--rule`（底線）；編號寫在 `.doc-heading__no`（「01｜」「一、」或不編號） |
 | 橘只做圖形（色條、圓點、框線、底色），文字走深灰  | 其他元件：`.doc-info`、`.doc-tag`、`.doc-list`、`.doc-mark`、`.doc-code`、`.doc-note`、`.doc-license` |
 | **授權句規則**：授權句一律是該頁最底下最後一行。有封面→封面最底部置中（`.doc-cover--old` 內最後一個 `.doc-license`）；無封面→最後一頁頁碼之下：最後一段內容包在 `<div class="doc-end">`（具名頁，內容照常放頁首與最後一段），並自行帶入頁尾授權句 `<style>@page doc-end { @bottom-center { content: "\A 授權句"; } }</style>`（開頭 `\A` 讓授權句落在頁碼下一行；@page 文字無法由 document.css 提供） | **對照／流程／說明（皆可自由組合、非必用）**：`.doc-compare`（左 `__side--yes` 綠、右 `__side--no` 橘，標題各帶 ✓、×）；`.doc-flow`（`<ol>` 內 `.doc-flow__step`，四格由深橘到淺橘漸層、格間 › 連接，格內文字一律深灰；`__no` 序號、`__title`）；`.doc-panel`（淡橘底，標題 `.doc-panel__title` 為橘色短豎線＋深色粗體，如「SPF｜說明」，內可放 `.doc-code` 與 `.doc-note`）；結果表＝`.doc-table--dark` 搭 `.doc-tag.doc-tag--accent`（狀態小標籤）與 `.doc-code`（淺灰底、左橘粗直條） |
+
+**列印文件可選元件（用法說明；素材由文件自帶，不在 CDN／repo，皆非必用、可自由組合）**：封面右上 Logo＋Slogan（橫式圖，`position:absolute; top:0; right:0; width:60mm`，放在 `.doc-cover--old`（需 `position:relative`）內）；封面右下 QR（`position:absolute`，右下角，內容為官網網址）加 CC BY-SA 圖示（與 QR 圖形可見寬度同寬、置中、間距約 1mm，下緣對齊授權句）；右下元件超出內容區時用 `@page doc-cover { margin-right: 6mm; margin-bottom: 6mm }` 加 `.doc-cover--old { width: 178mm; overflow: visible }`；內頁淡色底紋用 `position: fixed` 的圖（`z-index: -1`），封面與封底以白底蓋掉；封底用 `@page back { margin: 0 }` 具名頁，區塊固定 210×296mm、`overflow: hidden`。授權句仍是封面最底部最後一行。
 
 ## 元件收編準則（給維護者與 agent 的決策規則）
 
