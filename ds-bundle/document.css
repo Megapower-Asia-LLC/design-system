@@ -1,19 +1,19 @@
 /* ============================================================
-   Document — 列印／PDF 報告文件樣式（opt-in，非品牌門面；0.6.1）
+   Document — 列印／PDF 報告文件樣式（opt-in，非品牌門面；0.6.2）
    用法：<html data-theme="light"> 並依序載入 megapower.css → document.css；
    用 Chromium（Edge／Chrome）列印成 PDF，A4。
    語意色摘要卡（--success／--info／--warning／--danger）另需 tokens-app.css。
 
    固定（品牌與整體結構）：
    - 企業色：橘（--color-primary）與設計系統深淺灰 token；顏色一律 var(--…)，不寫死色碼
-   - 整體結構：頁首（.doc-header）、頁尾（@page 三欄）、封面有無（.doc-cover 可選）
+   - 整體結構：頁首（.doc-header：左群兆橫條、右上文件標題）、頁尾（@page 只留右下頁碼）、封面有無（.doc-cover 可選）
    - 橘做圖形（色條、圓點、框線、底色），文字走深灰（對白 3.29:1，小字不過 AA）
    自由組合（皆為可選修飾 class，可混搭）：
    - 色塊（.doc-summary__item--*，含報價單六色 --tint-peach｜green｜blue｜cyan｜purple｜gray）、表格樣式（.doc-table--*）、章節標題樣式（.doc-heading--*）、
      章節編號寫法（「01｜」或「一、」，寫在 .doc-heading__no 內）、摘要卡欄數與排法、
      對照面板（.doc-compare）、步驟流程（.doc-flow）、說明面板（.doc-panel）
    授權句：一律是該頁最底下最後一行——有封面＝封面最底部置中（.doc-cover--old 內的 .doc-license）；
-     無封面＝最後一頁三欄頁尾之下（.doc-end 具名頁，兩行頁尾）；兩者的 @page 文字由各文件自行提供。
+     無封面＝最後一頁頁碼之下（.doc-end 具名頁）；授權句的 @page 文字由各文件自行提供。
    ============================================================ */
 @layer mp-tokens, mp-components;
 
@@ -30,25 +30,10 @@
   }
 }
 
-/* 頁面：A4、邊界、三欄頁尾（左：公司名、中：文件標題、右：頁碼）。
-   中欄文件標題由各文件自行提供：<style>@page { @bottom-center { content: "文件標題"; } }</style>
-   （Chromium 不支援以 var() 或 string-set 帶入頁尾文字）。 */
+/* 頁面：A4、邊界；頁尾只留右下「第 N 頁」（公司名與文件標題改由頁首呈現，頁尾不再有左、中欄）。 */
 @page {
   size: A4;
   margin: 16mm 16mm 20mm;
-  @bottom-left {
-    content: "群兆資訊有限公司";
-    font: 600 7.5pt var(--font-sans);
-    color: var(--color-text-muted);
-    vertical-align: top;
-    padding-top: 4mm;
-  }
-  @bottom-center {
-    font: 600 7.5pt var(--font-sans);
-    color: var(--color-text-muted);
-    vertical-align: top;
-    padding-top: 4mm;
-  }
   @bottom-right {
     content: "第 " counter(page) " 頁";
     font: 600 7.5pt var(--font-sans);
@@ -58,19 +43,24 @@
   }
 }
 
-/* 舊式封面（.doc-cover--old）所在的具名頁：無三欄頁尾與頁碼；授權句在封面最底部（見 .doc-cover--old）。 */
-/* 註：center 用 content:"" !important——Chromium 下文件自帶的 @page 中欄文字會蓋過具名頁的 content:none。 */
+/* 舊式封面（.doc-cover--old）所在的具名頁：不放頁首、頁尾與頁碼；授權句在封面最底部（見 .doc-cover--old）。 */
 @page doc-cover {
-  @bottom-left   { content: none; }
-  @bottom-center { content: "" !important; }
-  @bottom-right  { content: none; }
+  @bottom-right { content: none; }
 }
-/* 最後一頁（無封面時的授權句頁）：頁尾中欄兩行＝文件標題＋授權句，位於三欄頁尾之下。
-   文字由各文件提供：<style>@page doc-end { @bottom-center { content: "文件標題\A 授權句"; } }</style>
-   （授權句為頁尾文字，故不能放在本檔）。 */
+/* 最後一頁（無封面時的授權句頁）：授權句＝頁碼之下的最後一行（頁尾中欄）。
+   文字由各文件提供：<style>@page doc-end { @bottom-center { content: "\A 授權句"; } }</style>
+   （開頭 \A 讓授權句落在第二行、位於頁碼下方；@page 文字無法由 document.css 提供）。 */
 @page doc-end {
   margin-bottom: 24mm;
-  @bottom-center { white-space: pre; text-align: center; line-height: 1.6; }
+  @bottom-center {
+    font: 600 7.5pt var(--font-sans);
+    color: var(--color-text-muted);
+    vertical-align: top;
+    padding-top: 4mm;
+    white-space: pre;
+    text-align: center;
+    line-height: 1.6;
+  }
 }
 
 @layer mp-components {
@@ -85,7 +75,7 @@
 .doc p { margin: 0 0 var(--space-2); }
 .doc strong { font-weight: 700; }
 
-/* === 頁首 === */
+/* === 頁首：左群兆橫條（logo＋公司名），右上 .doc-header__meta 放文件標題（文字由文件自己寫）=== */
 .doc-header {
   display: flex;
   align-items: center;
@@ -147,7 +137,7 @@
 .doc-cover .doc-info { margin-top: var(--space-8); }
 
 /* 舊式封面變體：左上 logo、橘色短色條、大標題、灰副標、底部資訊列；放在 .doc-frame 之外（封面不放頁首），
-   自成一頁（page: doc-cover，無三欄頁尾與頁碼）；授權句 .doc-license 放在封面最底部置中。
+   自成一頁（page: doc-cover，無頁尾與頁碼）；授權句 .doc-license 放在封面最底部置中。
    結構：<section class="doc-cover doc-cover--old"><div>logo + <div class="doc-cover__main">…</div></div>
          <div class="doc-cover__bottom"><dl class="doc-cover__meta">…</dl><p class="doc-license">…</p></div></section> */
 .doc-cover--old {
