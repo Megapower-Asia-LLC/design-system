@@ -1,5 +1,5 @@
 /* ============================================================
-   Document — 列印／PDF 報告文件樣式（opt-in，非品牌門面；0.6.2）
+   Document — 列印／PDF 報告文件樣式（opt-in，非品牌門面；0.6.3）
    用法：<html data-theme="light"> 並依序載入 megapower.css → document.css；
    用 Chromium（Edge／Chrome）列印成 PDF，A4。
    語意色摘要卡（--success／--info／--warning／--danger）另需 tokens-app.css。
@@ -107,6 +107,9 @@
 .doc-header--running .doc-header__company { font-size: 10pt; }
 .doc-header--running .doc-header__en { font-size: 8.5pt; }
 .doc-header--running .doc-header__tagline { font-size: 6pt; }
+/* 靠下對齊：右上文件標題字形底緣對齊左側橘色豎線底端與 IT Services 行底緣（實測差 0.12mm；負 margin 為字形留白校正） */
+.doc-header--running { align-items: flex-end; }
+.doc-header--running .doc-header__meta { margin-bottom: -0.64mm; }
 
 /* === 文件標題區（無封面時直接放在頁首下方）=== */
 .doc-title { margin-bottom: var(--space-4); }
@@ -138,7 +141,7 @@
 
 /* 舊式封面變體：左上 logo、橘色短色條、大標題、灰副標、底部資訊列；放在 .doc-frame 之外（封面不放頁首），
    自成一頁（page: doc-cover，無頁尾與頁碼）；授權句 .doc-license 放在封面最底部置中。
-   結構：<section class="doc-cover doc-cover--old"><div>logo + <div class="doc-cover__main">…</div></div>
+   結構：<section class="doc-cover doc-cover--old"><div>logo + <div class="doc-cover__main"><div class="doc-cover__bar"></div><div>標題＋副標</div></div></div>
          <div class="doc-cover__bottom"><dl class="doc-cover__meta">…</dl><p class="doc-license">…</p></div></section> */
 .doc-cover--old {
   page: doc-cover;
@@ -147,12 +150,13 @@
   min-height: 0;
 }
 .doc-cover__logo { display: block; width: 150px; height: 150px; margin-left: -18px; }
-.doc-cover__main { margin-top: 60mm; }
-.doc-cover__bar { width: 72px; height: 6px; margin-bottom: 28px; background: var(--color-primary); }
-.doc-cover--old .doc-cover__title { margin: 0 0 12px; font-size: 30pt; line-height: 1.25; font-weight: 700; }
+.doc-cover__main { display: flex; align-items: stretch; gap: 5mm; margin-top: 60mm; }
+/* 垂直橘色粗直條（仿服務合約封面）：寬 2.4mm、與標題＋副標區塊等高、距字形約 5.3mm；上下縮進使直條對齊字形上下緣 */
+.doc-cover__bar { flex: none; width: 2.4mm; margin: 2.1mm 0 0.8mm; background: var(--color-primary); }
+.doc-cover--old .doc-cover__title { margin: 0 0 3mm; font-size: 30pt; line-height: 1.25; font-weight: 700; }
 .doc-cover--old .doc-cover__sub { margin: 0; font-size: 14pt; color: var(--color-text-muted); }
 .doc-cover__meta {
-  margin: 0;
+  margin: 0;  /* 灰線與頁面內容區同寬、水平置中（左右邊距相等），資訊列與灰線左端對齊 */
   padding-top: 14px;
   border-top: 1px solid var(--color-border);
   font-size: 10.5pt;
