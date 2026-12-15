@@ -116,6 +116,16 @@ import { color, fontSans, logo } from "@megapower/design-tokens";
 
 字級 `--text-sm/base/lg/xl`、`--text-display-md/lg`；間距 `--space-2/4/6/8/12`；圓角 `--radius-sm/md/lg/full`；陰影 `--shadow-sm/md/lg`；過場 `--transition-fast/base`；表單 focus 光暈 `--color-focus-ring`（CSS 專用）。
 
+## 列印／PDF 報告文件（opt-in）
+
+評估報告、架構說明等 A4 文件另引 `document.css`（CDN：`https://www.megapower.asia/ds/document.css`；npm：`@megapower/design-tokens/document.css`），載入順序在 `megapower.css` 之後，`<html data-theme="light">`，用 Edge／Chrome 列印成 PDF。
+
+| 固定（品牌與整體結構） | 可自由組合 |
+|---|---|
+| 企業色（橘與深淺灰 token，不另創色碼）、頁首 `.doc-header`、`@page` 三欄頁尾、封面有無（`.doc-cover` 可選） | 色塊、表格樣式（`.doc-table--dark｜accent｜striped｜labeled`）、摘要卡、章節標題與編號（`.doc-heading--bar｜rule`，「01｜」或「一、」） |
+
+完整 class 清單見 [CONVENTIONS](CONVENTIONS.md)，範例：`examples/document-report.html`（無封面）、`examples/document-report-cover.html`（有封面）。
+
 ## 複製即用範例
 
 ```html

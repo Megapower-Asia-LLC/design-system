@@ -1,6 +1,6 @@
 {
   "name": "@megapower/design-tokens",
-  "version": "0.5.2",
+  "version": "0.6.0",
   "description": "群兆視覺設計系統 — design tokens、logo 與品牌 CSS（Megapower Design System）",
   "type": "module",
   "main": "index.js",
@@ -11,6 +11,7 @@
     "./tokens.css": "./ds-bundle/tokens/tokens.css",
     "./tokens-app.css": "./ds-bundle/tokens/tokens-app.css",
     "./components-app.css": "./ds-bundle/components-app.css",
+    "./document.css": "./ds-bundle/document.css",
     "./logo/*": "./ds-bundle/logo/*",
     "./ds-bundle/*": "./ds-bundle/*"
   },

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<title>示範報告｜群兆設計系統列印文件樣式</title>
+<link rel="stylesheet" href="../megapower.css">
+<link rel="stylesheet" href="../ds-bundle/tokens/tokens-app.css">
+<link rel="stylesheet" href="../ds-bundle/document.css">
+<style>@page { @bottom-center { content: "示範報告（無封面版）"; } }</style>
+</head>
+<body class="doc">
+<header class="doc-header">
+  <div class="doc-header__brand">
+    <img class="doc-header__logo" src="../ds-bundle/logo/logo-mark-light.png" alt="">
+    <span class="doc-header__company">群兆資訊有限公司</span>
+    <span class="doc-header__divider"></span>
+    <span>
+      <span class="doc-header__en">Megapower Asia LLC</span><br>
+      <span class="doc-header__tagline">IT Services, Solutions &amp; Outsourcing</span>
+    </span>
+  </div>
+  <div class="doc-header__meta">現況評估報告｜2026 年 12 月</div>
+</header>
+
+<div class="doc-title">
+  <p class="doc-title__eyebrow">Assessment Report</p>
+  <h1 class="doc-title__heading">示範公司 現況評估報告</h1>
+  <p class="doc-title__subtitle">列印文件樣式示範：無封面、深色表頭、編號色條章節</p>
+</div>
+
+<dl class="doc-info">
+  <dt>客戶</dt><dd>示範公司</dd>
+  <dt>文件類型</dt><dd>評估報告</dd>
+  <dt>日期</dt><dd>2026 年 12 月 15 日</dd>
+  <dt>聯絡電話</dt><dd>(02)2517-0377</dd>
+</dl>
+
+<h2 class="doc-heading doc-heading--bar"><span class="doc-heading__no">01｜</span>評估摘要</h2>
+<div class="doc-summary">
+  <div class="doc-summary__item doc-summary__item--success"><h3 class="doc-summary__title">項目 A</h3><p>已設定</p><p>狀態正常</p></div>
+  <div class="doc-summary__item doc-summary__item--accent"><h3 class="doc-summary__title">項目 B</h3><p>未設定</p><p>建議補上</p></div>
+  <div class="doc-summary__item doc-summary__item--accent"><h3 class="doc-summary__title">項目 C</h3><p>未啟用</p><p>建議導入</p></div>
+  <div class="doc-summary__item doc-summary__item--info"><h3 class="doc-summary__title">項目 D</h3><p>代管</p><p>由供應商維運</p></div>
+</div>
+<p>摘要卡的欄數與每張卡的底色可自由搭配；顏色皆取自設計系統 token，<strong>文字一律深灰</strong>。</p>
+
+<h2 class="doc-heading doc-heading--bar"><span class="doc-heading__no">02｜</span>環境現況</h2>
+<table class="doc-table doc-table--dark doc-table--labeled">
+  <thead><tr><th>項目</th><th>現況</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">網域</th><td>example.com（同仁寄件地址網域）</td></tr>
+    <tr><th scope="row">寄件路徑</th><td>用戶端 → 代管主機 → 外部寄送節點 → 收件端</td></tr>
+    <tr><th scope="row">平台</th><td>代管信箱，依主機名稱判斷</td></tr>
+  </tbody>
+</table>
+<p class="doc-note">※ 註腳：說明文字使用較小字級與次要灰色。</p>
+
+<h2 class="doc-heading doc-heading--bar"><span class="doc-heading__no">03｜</span>檢查結果明細</h2>
+<table class="doc-table doc-table--dark">
+  <thead><tr><th style="width:18mm">項目</th><th>紀錄與結果</th><th>評估</th></tr></thead>
+  <tbody>
+    <tr><td><strong>SPF</strong><br><span class="doc-tag doc-tag--accent">部分</span></td><td><div class="doc-code">example.com. TXT "v=spf1 include:_spf.example.net ~all"</div></td><td>已涵蓋主要寄件主機，結尾為軟失敗。</td></tr>
+    <tr><td><strong>DKIM</strong><br><span class="doc-tag doc-tag--accent">缺少</span></td><td>查無 selector 紀錄</td><td>建議請代管商啟用簽章。</td></tr>
+  </tbody>
+</table>
+
+<h2 class="doc-heading doc-heading--bar"><span class="doc-heading__no">04｜</span>可防範與不能防範</h2>
+<div class="doc-summary doc-summary--cols-2">
+  <div class="doc-summary__item doc-summary__item--success"><h3 class="doc-summary__title">✓ 可以防範</h3><ul class="doc-list"><li>偽造本網域寄件地址</li><li>未經授權的主機代寄</li></ul></div>
+  <div class="doc-summary__item doc-summary__item--accent"><h3 class="doc-summary__title">× 無法防範</h3><ul class="doc-list"><li>公用信箱或相似網域冒名</li><li>帳號密碼外洩後的詐騙信</li></ul></div>
+</div>
+
+<p class="doc-license">本文件以 CC BY-SA 4.0 授權，商標及第三人內容除外。</p>
+</body>
+</html>

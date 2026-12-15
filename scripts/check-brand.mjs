@@ -80,7 +80,7 @@ const NAMED_COLORS = new Set('aliceblue,antiquewhite,aqua,aquamarine,azure,beige
 /** ds-bundle 必要檔案（相對 ds-bundle/） */
 const BUNDLE_REQUIRED = [
   'styles.css', '_ds_bundle.css', 'README.md', 'BRAND-ASSETS.md', 'CONVENTIONS.md',
-  'components-app.css',
+  'components-app.css', 'document.css',
   'tokens/tokens.css', 'tokens/tokens-app.css',
   'logo/logo-mark-light.png', 'logo/logo-mark-dark.png',
   'logo/logo-full-light.png', 'logo/logo-full-dark.png',
@@ -102,6 +102,8 @@ if (MODE === 'megaweb') {
     ['src/styles/components-app.css', 'ds-bundle/components-app.css'],
     ['src/styles/tokens-app.css', 'public/ds/tokens-app.css'],
     ['src/styles/components-app.css', 'public/ds/components-app.css'],
+    ['src/styles/document.css', 'ds-bundle/document.css'],
+    ['src/styles/document.css', 'public/ds/document.css'],
     ['.design-sync/conventions.md', 'ds-bundle/CONVENTIONS.md'],
   ]) {
     if (!existsSync(join(ROOT, b))) fail('derive', `${b} 不存在（跑 scripts/gen-ds.mjs）`);
@@ -372,10 +374,12 @@ const scanFiles = MODE === 'megaweb'
   ? [
       ...['src/styles/base.css', 'src/styles/components.css', 'src/styles/global.css'].map((f) => [join(ROOT, f), FACADE_ALLOWED]),
       [join(ROOT, 'src/styles/components-app.css'), APP_ALLOWED],
+      [join(ROOT, 'src/styles/document.css'), FACADE_ALLOWED],
     ]
   : [
       [join(bundleDir, '_ds_bundle.css'), FACADE_ALLOWED],
       [join(bundleDir, 'components-app.css'), APP_ALLOWED],
+      [join(bundleDir, 'document.css'), FACADE_ALLOWED],
     ];
 
 const COLOR_PROPS_RE = /(?<![-\w])(color|background(?:-color)?|border(?:-(?:top|right|bottom|left))?-color|outline-color|text-decoration-color|caret-color|accent-color|fill|stroke)\s*:\s*([^;]+);/g;
