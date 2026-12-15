@@ -122,7 +122,7 @@ import { color, fontSans, logo } from "@megapower/design-tokens";
 
 | 固定（品牌與整體結構） | 可自由組合 |
 |---|---|
-| 企業色（橘與深淺灰 token，不另創色碼）、頁首 `.doc-header`、`@page` 三欄頁尾、封面有無（`.doc-cover` 可選） | 色塊、表格樣式（`.doc-table--dark｜accent｜striped｜labeled`）、摘要卡、章節標題與編號（`.doc-heading--bar｜rule`，「01｜」或「一、」） |
+| 企業色（橘與深淺灰 token，不另創色碼）、頁首 `.doc-header`、`@page` 三欄頁尾、封面有無（`.doc-cover` 或舊式封面 `.doc-cover--old` 可選）、授權句為該頁最底下最後一行（有封面＝封面底部；無封面＝`.doc-end` 最後一頁頁尾） | 色塊（含報價單六色 `--tint-peach｜green｜blue｜cyan｜purple｜gray`，token `--doc-tint-*`）、表格樣式（`.doc-table--dark｜accent｜striped｜labeled`）、摘要卡、章節標題與編號（`.doc-heading--bar｜rule`，「01｜」或「一、」）、對照面板 `.doc-compare`、步驟流程 `.doc-flow`、說明面板 `.doc-panel` |
 
 完整 class 清單見 [CONVENTIONS](CONVENTIONS.md)，範例：`examples/document-report.html`（無封面）、`examples/document-report-cover.html`（有封面）。
 

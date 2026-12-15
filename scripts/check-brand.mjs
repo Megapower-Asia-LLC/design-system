@@ -65,6 +65,11 @@ const FACADE_ALLOWED = new Set([
   'rgba(255,255,255,0.16)',     // 深底 ghost hover 底（比 secondary 深一階，微白語言）
   'rgba(255,255,255,0.65)',     // 深底 secondary/ghost hover 邊框
 ]);
+/** document.css 額外允許：報價單六色 token 定義處（--doc-tint-*；色碼只在此寫一次，其餘 var() 引用） */
+const DOC_ALLOWED = new Set([
+  ...FACADE_ALLOWED,
+  '#fde9d9', '#ebf1de', '#dce6f1', '#daeef3', '#e4dfec', '#f2f2f2',
+]);
 /** 語意元件層（components-app.css）額外允許：var() 的 fallback 常值（漏引 tokens-app 的 degrade 保護；
     與 tokens-app 現值的一致性由下方 fallback 斷言把關） */
 const APP_ALLOWED = new Set([
@@ -374,12 +379,12 @@ const scanFiles = MODE === 'megaweb'
   ? [
       ...['src/styles/base.css', 'src/styles/components.css', 'src/styles/global.css'].map((f) => [join(ROOT, f), FACADE_ALLOWED]),
       [join(ROOT, 'src/styles/components-app.css'), APP_ALLOWED],
-      [join(ROOT, 'src/styles/document.css'), FACADE_ALLOWED],
+      [join(ROOT, 'src/styles/document.css'), DOC_ALLOWED],
     ]
   : [
       [join(bundleDir, '_ds_bundle.css'), FACADE_ALLOWED],
       [join(bundleDir, 'components-app.css'), APP_ALLOWED],
-      [join(bundleDir, 'document.css'), FACADE_ALLOWED],
+      [join(bundleDir, 'document.css'), DOC_ALLOWED],
     ];
 
 const COLOR_PROPS_RE = /(?<![-\w])(color|background(?:-color)?|border(?:-(?:top|right|bottom|left))?-color|outline-color|text-decoration-color|caret-color|accent-color|fill|stroke)\s*:\s*([^;]+);/g;
