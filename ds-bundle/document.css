@@ -1,5 +1,5 @@
 /* ============================================================
-   Document — 列印／PDF 報告文件樣式（opt-in，非品牌門面；0.6.0）
+   Document — 列印／PDF 報告文件樣式（opt-in，非品牌門面；0.6.1）
    用法：<html data-theme="light"> 並依序載入 megapower.css → document.css；
    用 Chromium（Edge／Chrome）列印成 PDF，A4。
    語意色摘要卡（--success／--info／--warning／--danger）另需 tokens-app.css。
@@ -9,10 +9,26 @@
    - 整體結構：頁首（.doc-header）、頁尾（@page 三欄）、封面有無（.doc-cover 可選）
    - 橘做圖形（色條、圓點、框線、底色），文字走深灰（對白 3.29:1，小字不過 AA）
    自由組合（皆為可選修飾 class，可混搭）：
-   - 色塊（.doc-summary__item--*）、表格樣式（.doc-table--*）、章節標題樣式（.doc-heading--*）、
-     章節編號寫法（「01｜」或「一、」，寫在 .doc-heading__no 內）、摘要卡欄數與排法
+   - 色塊（.doc-summary__item--*，含報價單六色 --tint-peach｜green｜blue｜cyan｜purple｜gray）、表格樣式（.doc-table--*）、章節標題樣式（.doc-heading--*）、
+     章節編號寫法（「01｜」或「一、」，寫在 .doc-heading__no 內）、摘要卡欄數與排法、
+     對照面板（.doc-compare）、步驟流程（.doc-flow）、說明面板（.doc-panel）
+   授權句：一律是該頁最底下最後一行——有封面＝封面最底部置中（.doc-cover--old 內的 .doc-license）；
+     無封面＝最後一頁三欄頁尾之下（.doc-end 具名頁，兩行頁尾）；兩者的 @page 文字由各文件自行提供。
    ============================================================ */
 @layer mp-tokens, mp-components;
+
+/* 報價單六色色塊 token（取自群兆報價單 Excel 淺色系；色碼只在此定義，其餘一律 var(--doc-tint-…)）。
+   僅供底色，文字維持深灰 token。 */
+@layer mp-tokens {
+  :root {
+    --doc-tint-peach:  #FDE9D9;  /* 橘：標準服務內容 */
+    --doc-tint-green:  #EBF1DE;  /* 綠：伺服器服務項目 */
+    --doc-tint-blue:   #DCE6F1;  /* 藍：個人電腦服務項目 */
+    --doc-tint-cyan:   #DAEEF3;  /* 青：加值服務 */
+    --doc-tint-purple: #E4DFEC;  /* 紫：資訊安全服務 */
+    --doc-tint-gray:   #F2F2F2;  /* 灰 */
+  }
+}
 
 /* 頁面：A4、邊界、三欄頁尾（左：公司名、中：文件標題、右：頁碼）。
    中欄文件標題由各文件自行提供：<style>@page { @bottom-center { content: "文件標題"; } }</style>
@@ -40,6 +56,21 @@
     vertical-align: top;
     padding-top: 4mm;
   }
+}
+
+/* 舊式封面（.doc-cover--old）所在的具名頁：無三欄頁尾與頁碼；授權句在封面最底部（見 .doc-cover--old）。 */
+/* 註：center 用 content:"" !important——Chromium 下文件自帶的 @page 中欄文字會蓋過具名頁的 content:none。 */
+@page doc-cover {
+  @bottom-left   { content: none; }
+  @bottom-center { content: "" !important; }
+  @bottom-right  { content: none; }
+}
+/* 最後一頁（無封面時的授權句頁）：頁尾中欄兩行＝文件標題＋授權句，位於三欄頁尾之下。
+   文字由各文件提供：<style>@page doc-end { @bottom-center { content: "文件標題\A 授權句"; } }</style>
+   （授權句為頁尾文字，故不能放在本檔）。 */
+@page doc-end {
+  margin-bottom: 24mm;
+  @bottom-center { white-space: pre; text-align: center; line-height: 1.6; }
 }
 
 @layer mp-components {
@@ -115,6 +146,37 @@
 .doc-cover .doc-title__subtitle { font-size: 12pt; }
 .doc-cover .doc-info { margin-top: var(--space-8); }
 
+/* 舊式封面變體：左上 logo、橘色短色條、大標題、灰副標、底部資訊列；放在 .doc-frame 之外（封面不放頁首），
+   自成一頁（page: doc-cover，無三欄頁尾與頁碼）；授權句 .doc-license 放在封面最底部置中。
+   結構：<section class="doc-cover doc-cover--old"><div>logo + <div class="doc-cover__main">…</div></div>
+         <div class="doc-cover__bottom"><dl class="doc-cover__meta">…</dl><p class="doc-license">…</p></div></section> */
+.doc-cover--old {
+  page: doc-cover;
+  justify-content: space-between;
+  height: 255mm;
+  min-height: 0;
+}
+.doc-cover__logo { display: block; width: 150px; height: 150px; margin-left: -18px; }
+.doc-cover__main { margin-top: 60mm; }
+.doc-cover__bar { width: 72px; height: 6px; margin-bottom: 28px; background: var(--color-primary); }
+.doc-cover--old .doc-cover__title { margin: 0 0 12px; font-size: 30pt; line-height: 1.25; font-weight: 700; }
+.doc-cover--old .doc-cover__sub { margin: 0; font-size: 14pt; color: var(--color-text-muted); }
+.doc-cover__meta {
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border);
+  font-size: 10.5pt;
+  line-height: 1.9;
+  color: var(--color-text-muted);
+}
+.doc-cover__meta > div { display: flex; }
+.doc-cover__meta dt { flex: none; width: 5.5em; font-weight: 700; color: var(--color-text); }
+.doc-cover__meta dd { margin: 0; }
+.doc-cover--old .doc-license { margin: var(--space-4) 0 0; text-align: center; }
+
+/* 最後一頁具名頁（授權句頁尾用）：另起一頁；內容照常放頁首與最後一段 */
+.doc-end { page: doc-end; break-before: page; }
+
 /* === 資訊表（label／value 成對；預設 2 組並排）=== */
 .doc-info {
   display: grid;
@@ -178,6 +240,13 @@
 .doc-summary__item--info    { background: var(--color-info-tint); }
 .doc-summary__item--warning { background: var(--color-warning-tint); }
 .doc-summary__item--danger  { background: var(--color-danger-tint); }
+/* 報價單六色底（不需 tokens-app.css；文字維持深灰） */
+.doc-summary__item--tint-peach  { background: var(--doc-tint-peach); }
+.doc-summary__item--tint-green  { background: var(--doc-tint-green); }
+.doc-summary__item--tint-blue   { background: var(--doc-tint-blue); }
+.doc-summary__item--tint-cyan   { background: var(--doc-tint-cyan); }
+.doc-summary__item--tint-purple { background: var(--doc-tint-purple); }
+.doc-summary__item--tint-gray   { background: var(--doc-tint-gray); }
 
 /* === 表格（表頭樣式可選：--dark／--accent／預設淺灰）=== */
 .doc-table {
@@ -206,8 +275,10 @@
 }
 /* 斑馬紋 */
 .doc-table--striped tbody tr:nth-child(even) > * { background: var(--color-bg-soft); }
-/* 左欄標籤（灰底） */
-.doc-table--labeled tbody th { background: var(--color-bg-soft); }
+/* 左欄標籤（報價單灰底、粗體、列間細線與小留白縫；不需表頭列，可省略 thead） */
+.doc-table--labeled { border-collapse: separate; border-spacing: 0 2px; }
+.doc-table--labeled th, .doc-table--labeled td { border-bottom: 1px solid var(--color-border); }
+.doc-table--labeled tbody th { background: var(--doc-tint-gray); font-weight: 700; }
 /* 序號欄：橘色圓點前綴在文字旁，數字本身走深灰 */
 .doc-table__no { width: 12mm; text-align: center; font-weight: 700; }
 
@@ -255,6 +326,58 @@
   word-break: break-all;
 }
 .doc-note { margin: 0 0 var(--space-4); font-size: 8.5pt; color: var(--color-text-muted); }
+/* 授權句：一律是該頁最底下最後一行（有封面放 .doc-cover--old 底部；無封面改走 @page doc-end 頁尾）。 */
 .doc-license { margin: var(--space-6) 0 0; font-size: 7.5pt; color: var(--color-text-muted); }
+
+/* === 對照面板：左右各半，左綠（✓）右橘（×），各自條列 === */
+.doc-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin: 0 0 var(--space-4); }
+.doc-compare__side { padding: var(--space-2) var(--space-4); font-size: 9.5pt; break-inside: avoid; }
+.doc-compare__side--yes { background: var(--doc-tint-green); }
+.doc-compare__side--no  { background: var(--doc-tint-peach); }
+.doc-compare__title { margin: 0 0 var(--space-2); font-size: 12pt; font-weight: 700; }
+.doc-compare__side .doc-list { margin-bottom: 0; }
+
+/* === 步驟流程：橫排格，由深橘到淺橘漸層，格間以 › 連接；格內文字一律深灰（深橘格對比 4.4:1，標題大字粗體） === */
+.doc-flow { display: flex; align-items: stretch; margin: 0 0 var(--space-4); padding: 0; list-style: none; }
+.doc-flow__step {
+  position: relative;
+  flex: 1;
+  margin-right: 5mm;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-primary);
+  color: var(--color-text);
+  font-size: 9pt;
+  break-inside: avoid;
+}
+.doc-flow__step:last-child { margin-right: 0; }
+.doc-flow__step:not(:last-child)::after {
+  content: "›";
+  position: absolute;
+  right: -4mm;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14pt;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-text-muted);
+}
+.doc-flow__step:nth-child(2) { background: color-mix(in srgb, var(--color-primary) 70%, white); }
+.doc-flow__step:nth-child(3) { background: color-mix(in srgb, var(--color-primary) 50%, white); }
+.doc-flow__step:nth-child(4) { background: color-mix(in srgb, var(--color-primary) 20%, white); }
+.doc-flow__no { display: block; font-size: 13pt; font-weight: 700; line-height: 1.3; }
+.doc-flow__title { display: block; font-size: 10pt; font-weight: 700; }
+
+/* === 說明面板：淡橘底、橘色短豎線＋深色粗體標題（「SPF｜說明」型式），內可放 .doc-code 與 .doc-note === */
+.doc-panel { margin: 0 0 var(--space-4); padding: var(--space-4); background: var(--color-primary-soft-bg); break-inside: avoid; }
+.doc-panel__title {
+  margin: 0 0 var(--space-2);
+  padding-left: var(--space-2);
+  border-left: 4px solid var(--color-primary);
+  font-size: 12pt;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.doc-panel .doc-code { background: var(--color-bg); }
+.doc-panel .doc-note { margin-bottom: 0; }
 
 } /* end @layer mp-components */

@@ -6,9 +6,28 @@
 <title>示範說明｜群兆設計系統列印文件樣式（有封面）</title>
 <link rel="stylesheet" href="../megapower.css">
 <link rel="stylesheet" href="../ds-bundle/document.css">
-<style>@page { @bottom-center { content: "示範說明（有封面版）"; } }</style>
+<style>@page { @bottom-center { content: "示範說明（有封面版）"; } }</style>  <!-- 封面頁自動無頁尾；授權句在封面最底部置中 -->
 </head>
 <body class="doc">
+<section class="doc-cover doc-cover--old">
+  <div>
+    <img class="doc-cover__logo" src="../ds-bundle/logo/logo-full-light.png" alt="群兆資訊">
+    <div class="doc-cover__main">
+      <div class="doc-cover__bar"></div>
+      <h1 class="doc-cover__title">示範主題<br>檢視說明</h1>
+      <p class="doc-cover__sub">獨立封面、底線章節、橘色表頭、斑馬紋表格</p>
+    </div>
+  </div>
+  <div class="doc-cover__bottom">
+    <dl class="doc-cover__meta">
+      <div><dt>客戶</dt><dd>示範公司</dd></div>
+      <div><dt>日期</dt><dd>2026 年 12 月 15 日</dd></div>
+      <div><dt>文件用途</dt><dd>說明檢視重點，作為到場盤點的依據。</dd></div>
+      <div><dt>提供單位</dt><dd>群兆資訊有限公司</dd></div>
+    </dl>
+    <p class="doc-license">本文件以 CC BY-SA 4.0 授權，商標及第三人內容除外。</p>
+  </div>
+</section>
 <table class="doc-frame">
 <thead><tr><td>
 <header class="doc-header doc-header--running">
@@ -26,18 +45,7 @@
 <tbody><tr><td>
 
 
-<section class="doc-cover">
-  <div class="doc-title">
-    <p class="doc-title__eyebrow">架構規劃說明</p>
-    <h1 class="doc-title__heading">示範主題 檢視說明</h1>
-    <p class="doc-title__subtitle">獨立封面、底線章節、橘色表頭、斑馬紋表格</p>
-  </div>
-  <dl class="doc-info doc-info--plain">
-    <dt>客戶</dt><dd>示範公司</dd>
-    <dt>日期</dt><dd>2026 年 12 月 15 日</dd>
-    <dt>文件用途</dt><dd>說明檢視重點，作為到場盤點的依據。</dd>
-  </dl>
-</section>
+
 
 <h2 class="doc-heading doc-heading--rule"><span class="doc-heading__no">一、</span>我們聽到的現況</h2>
 <ul class="doc-list">
@@ -63,7 +71,6 @@
   <li>盤點後整理結果與建議，與公司確認後再調整。</li>
 </ul>
 
-<p class="doc-license">本文件以 CC BY-SA 4.0 授權，商標及第三人內容除外。</p>
 </td></tr></tbody>
 </table>
 </body>

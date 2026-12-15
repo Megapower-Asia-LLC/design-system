@@ -7,7 +7,9 @@
 <link rel="stylesheet" href="../megapower.css">
 <link rel="stylesheet" href="../ds-bundle/tokens/tokens-app.css">
 <link rel="stylesheet" href="../ds-bundle/document.css">
-<style>@page { @bottom-center { content: "示範報告（無封面版）"; } }</style>
+<style>@page { @bottom-center { content: "示範報告（無封面版）"; } }
+/* 授權句＝最後一頁三欄頁尾之下（頁尾中欄兩行：文件標題＋授權句） */
+@page doc-end { @bottom-center { content: "示範報告（無封面版）\A 本文件以 CC BY-SA 4.0 授權，商標及第三人內容除外。"; } }</style>
 </head>
 <body class="doc">
 <header class="doc-header">
@@ -43,11 +45,17 @@
   <div class="doc-summary__item doc-summary__item--accent"><h3 class="doc-summary__title">項目 C</h3><p>未啟用</p><p>建議導入</p></div>
   <div class="doc-summary__item doc-summary__item--info"><h3 class="doc-summary__title">項目 D</h3><p>代管</p><p>由供應商維運</p></div>
 </div>
+<p>報價單四色並排（可選 peach｜green｜blue｜cyan｜purple｜gray）：</p>
+<div class="doc-summary">
+  <div class="doc-summary__item doc-summary__item--tint-peach"><h3 class="doc-summary__title">標準服務</h3><p>基礎內容</p></div>
+  <div class="doc-summary__item doc-summary__item--tint-green"><h3 class="doc-summary__title">伺服器</h3><p>服務項目</p></div>
+  <div class="doc-summary__item doc-summary__item--tint-blue"><h3 class="doc-summary__title">個人電腦</h3><p>服務項目</p></div>
+  <div class="doc-summary__item doc-summary__item--tint-purple"><h3 class="doc-summary__title">資訊安全</h3><p>服務項目</p></div>
+</div>
 <p>摘要卡的欄數與每張卡的底色可自由搭配；顏色皆取自設計系統 token，<strong>文字一律深灰</strong>。</p>
 
 <h2 class="doc-heading doc-heading--bar"><span class="doc-heading__no">02｜</span>環境現況</h2>
-<table class="doc-table doc-table--dark doc-table--labeled">
-  <thead><tr><th>項目</th><th>現況</th></tr></thead>
+<table class="doc-table doc-table--labeled">
   <tbody>
     <tr><th scope="row">網域</th><td>example.com（同仁寄件地址網域）</td></tr>
     <tr><th scope="row">寄件路徑</th><td>用戶端 → 代管主機 → 外部寄送節點 → 收件端</td></tr>
@@ -66,11 +74,26 @@
 </table>
 
 <h2 class="doc-heading doc-heading--bar"><span class="doc-heading__no">04｜</span>可防範與不能防範</h2>
-<div class="doc-summary doc-summary--cols-2">
-  <div class="doc-summary__item doc-summary__item--success"><h3 class="doc-summary__title">✓ 可以防範</h3><ul class="doc-list"><li>偽造本網域寄件地址</li><li>未經授權的主機代寄</li></ul></div>
-  <div class="doc-summary__item doc-summary__item--accent"><h3 class="doc-summary__title">× 無法防範</h3><ul class="doc-list"><li>公用信箱或相似網域冒名</li><li>帳號密碼外洩後的詐騙信</li></ul></div>
+<div class="doc-compare">
+  <div class="doc-compare__side doc-compare__side--yes"><h3 class="doc-compare__title">✓ 可以防範</h3><ul class="doc-list"><li>偽造本網域寄件地址</li><li>未經授權的主機代寄</li></ul></div>
+  <div class="doc-compare__side doc-compare__side--no"><h3 class="doc-compare__title">× 無法防範</h3><ul class="doc-list"><li>公用信箱或相似網域冒名</li><li>帳號密碼外洩後的詐騙信</li></ul></div>
 </div>
 
-<p class="doc-license">本文件以 CC BY-SA 4.0 授權，商標及第三人內容除外。</p>
+<div class="doc-end">
+<h2 class="doc-heading doc-heading--bar"><span class="doc-heading__no">05｜</span>建議步驟</h2>
+<ol class="doc-flow">
+  <li class="doc-flow__step"><span class="doc-flow__no">1</span><span class="doc-flow__title">盤點現況</span>確認設定與紀錄</li>
+  <li class="doc-flow__step"><span class="doc-flow__no">2</span><span class="doc-flow__title">補上缺漏</span>啟用簽章與政策</li>
+  <li class="doc-flow__step"><span class="doc-flow__no">3</span><span class="doc-flow__title">觀察驗證</span>檢視收信報告</li>
+  <li class="doc-flow__step"><span class="doc-flow__no">4</span><span class="doc-flow__title">收緊政策</span>逐步提高強度</li>
+</ol>
+
+<div class="doc-panel">
+  <h3 class="doc-panel__title">SPF｜說明</h3>
+  <div class="doc-code">example.com. TXT "v=spf1 include:_spf.example.net -all"</div>
+  <p class="doc-note">※ 以上為示範紀錄，實際內容依各網域設定而定。</p>
+</div>
+</div>
+
 </body>
 </html>
