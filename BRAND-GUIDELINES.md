@@ -1,37 +1,65 @@
-# 群兆品牌指引（Brand Guidelines）
+<!-- 由 megaweb/design/MASTER.md 同步，勿手改 -->
+# 群兆設計總則
 
-> 給「做視覺決策」的人與 agent：一頁看懂品牌不可妥協處與常見誤用。元件語彙見 `CONVENTIONS.md`、logo 檔案規範見 `ds-bundle/BRAND-ASSETS.md`、活樣式表 https://www.megapower.asia/ds/ 。
+適用於所有群兆產出。先讀這份，再讀 `channels/` 裡這次產出的那一份。數值以 `src/styles/tokens.css` 為準。
 
-## 色彩
+## 1. 不變的規則
 
-- 主色 `#F06000`（官方 logo 橘，2026-05-21 拍板）。**不是** Tailwind 的 `#F97316`。
-- **橘不做文字色**：對白僅 3.29:1（小字 fail WCAG AA）。橘只進 icon／圓點／底色／邊框（圖形 3:1 門檻）；文字一律深灰 `#1E293B`／`#64748B`。selector 級例外清單（CI 明列、防擴散）：`.btn--primary`／`.btn--outline:hover`／`.skip-link`——皆為白字壓橘底（品牌識別優先，守圖形級 ≥3.0）。
-- 門面永遠純橘+灰。success/warning/danger/info 是 opt-in（`tokens-app.css`），僅限內部工具功能回饋；tint 淺底上文字用 `-hover` 深化版或深灰。
-- 一律 `var(--…)` token，不寫死色碼（下游可跑 `ds-guard` 自檢）。
+- **淺色白底：** 群兆風格的產出一律白底，不跟著裝置切換深色。網頁在 `<html>` 加上 `data-theme="light"`（Aiken 2026-12-24）。
+- **品牌橘不當文字色：** 橘只用在圖示、線條、直條、底色與邊框，文字一律深灰。白字壓橘底只限 `.btn--primary`、`.btn--outline:hover`、`.skip-link` 這三個元件。
+- **只用既有色票：** 能引用 CSS 的用 `var(--…)`；電子報、Office 這類不能引用的，只抄下表的色碼，不自創顏色。
+- **系統字型：** PingFang TC、Microsoft JhengHei，不載入網路字型。
+- **Logo：** 淺底用 light 版，不變形、不改色、不旋轉、不加陰影、不重繪。
+- **版面克制：** 多留白，一個區塊只講一件事，一個畫面只有一個主要按鈕。不用彩色漸層、發光、毛玻璃、裝飾用插圖。
 
-## 字體
+## 2. 顏色
 
-- system font stack（PingFang TC／Microsoft JhengHei…），整體字重 600、標題 700、strong 700。
-- **勿加 web font**——PSI 效能決策（原 web font 路線 ~6.5s render-blocking）。
+<!-- tokens:start（由 scripts/gen-skill.mjs 產生，勿手改） -->
+| 用途 | token | 色碼 | 備註 |
+|---|---|---|---|
+| 品牌橘：圖示、線條、直條、邊框、主要按鈕底 | `--color-primary` | #F06000 | 白底對比 3.29，不當文字色 |
+| 主要按鈕滑過 | `--color-primary-hover` | #D45200 | 同上 |
+| 主要文字、連結 | `--color-text` | #1E293B | 白底對比 14.63 |
+| 次要文字 | `--color-text-muted` | #64748B | 白底 4.76，柔和底 4.55；不放淡橘底（4.48） |
+| 底色 | `--color-bg` | #FFFFFF |  |
+| 柔和底色 | `--color-bg-soft` | #F8FAFC |  |
+| 淡橘底 | `--color-primary-soft-bg` | #FFF7ED | 上面的字用主要文字色 |
+| 邊框與分隔線 | `--color-border` | #E2E8F0 |  |
+| 深色區塊底 | `--color-surface-inverse` | #1E293B | 上面放白字 |
+| 六種色塊 | `--doc-tint-*` | #FDE9D9、#EBF1DE、#DCE6F1、#DAEEF3、#E4DFEC、#F2F2F2 | 橘、綠、藍、青、紫、灰 |
+<!-- tokens:end -->
 
-## Logo / QR
+用色規則：
 
-- 淺底用 light 版、深底用 dark 版；**勿變形、改色、旋轉、加陰影、重繪**。
-- 留白 ≥ M 字高 50%；主標誌（mark）最小 24px、完整標誌（full）最小 120px 寬。
-- 公開 URL：`https://www.megapower.asia/ds/logo/`（六檔清單見 BRAND-ASSETS.md）。
-- 向量原檔：OneDrive `行銷相關/Logo/`（repo 備援 `brand-source/`）。
-- 常見誤用：橘 logo 壓橘底、logo 當按鈕、擷取 M 圖形重新上色、拉伸成非等比。
+- 一般文字對比至少 4.5:1；24px 以上，或 18.66px 以上的粗體，至少 3:1。圖示至少 3:1。
+- 次要文字色只放在白底或柔和底色；淡橘底與六種色塊上的文字一律用主要文字色。
+- 狀態用 `.status` 四態（圖示加文字），不用綠色表示完成。
+- 成功、警告、危險、資訊四色只給內部工具的操作回饋（`tokens-app.css`），不用在對外產出。
+- 六種色塊只當底色，用於報價單、報告與電子報的分類。
 
-## Icon 決策（記錄，2026-07-09）
+## 3. 字級與間距
 
-- **不引入 icon font／SVG icon 系統（含 Lucide）**——目前唯一的 icon 需求是 `.status__icon` 的字元集（○ ● ✓ ✕ ⊘ ◐ ⏸），純文字字元零依賴、零請求，夠用即止。未來出現「≥2 個下游重複需要圖形 icon」再依收編準則重議。
-- 狀態 icon 顏色走 `--color-status-*` token；icon 是「橘可出現」的合法位置。
+- 螢幕內文 16px，小字 14px；任何文字不小於 12px。A4 文件內文 10pt，頁尾 7.5pt。
+- 行高：內文 1.6 到 1.7，標題 1.25 到 1.35。長文每行約 35 到 40 個中文字。
+- 字重：螢幕內文 600、標題 700，由設計系統帶入。電子報例外，見該篇。
+- 間距用 `--space-2/4/6/8/12`；圓角 4、8、16px；陰影三級，都用 token。
 
-## 深色與列印
+## 4. 圖示、圖片與動效
 
-- **Dark mode 非設計目標**：深色只允許 `.section--dark` 區塊級用法；生成 UI 不得自加 `prefers-color-scheme`。
-- 列印已內建最小 `@media print`（深色區塊轉白、卡片陰影轉框、按鈕不噴墨底）。
+- 狀態圖示用 ○ ● ✓ ✕ ⊘ ◐ ⏸ 字元，不加圖示字型。
+- 優先用實際照片與真實數字，不用看得出是 AI 產生的插圖。圖片要有替代文字。
+- 動效只用 0.15 到 0.25 秒的淡入、變色與輕微上浮，並尊重「減少動態效果」設定。
 
-## 一切的真相位置
+## 5. 各種產出
 
-SoT = megaweb `src/styles/*.css`；本 repo 為配銷層（semver 發版）。改品牌走 `MAINTENANCE.md` SOP，勿在下游手改。
+| 產出 | 讀哪一份 | 套用方式 |
+|---|---|---|
+| 網站 | `channels/website.md` | 直接用 `src/styles` |
+| 到達頁 | `channels/landing.md` | megaweb 內的頁面 |
+| 電子報 | `channels/newsletter.md` | 表格排版加 inline 色碼 |
+| 報告與 PDF | `channels/document.md` | `megapower.css` 加 `document.css` |
+| 內部頁面、儀表板、claude.ai 頁面 | `channels/internal-page.md` | 引用 CDN，或內嵌 token |
+| 報價單、合約（Excel、Word） | `channels/office.md` | 沿用現有範本 |
+| 廣告圖與社群圖 | `channels/image.md` | 色票與 logo |
+
+完成後照 `CHECKLIST.md` 檢查。
