@@ -1,6 +1,8 @@
 # Megapower Design System — 使用慣例（群兆視覺設計系統）
 
-這是群兆資訊（Megapower）的官方視覺設計系統。用它生成的所有 UI 都應套用以下 token 與元件 class，產出即為群兆品牌風格。權威來源：`megaweb/src/styles/*.css`。
+這是群兆資訊（Megapower）的官方視覺設計系統。用它生成的所有 UI 都應套用以下 token 與元件 class，產出即為群兆品牌風格。數值來源是 `megaweb/src/styles/*.css`，視覺判斷原則與各種產出的差異在 `megaweb/design/`。
+
+**群兆產出一律淺色白底**：頁面固定寫 `<html data-theme="light">`，不跟隨裝置深色（Aiken 2026-12-24）。下文的 dark mode 是元件能力說明，群兆產出不啟用。
 
 ## 套用方式（必讀）
 
@@ -77,7 +79,7 @@
 - `components-app.css` 依賴 `tokens-app.css`（載入順序：megapower.css → tokens-app.css → components-app.css）；其內部一律 `var(--color-danger, #B42318)` 帶 fallback。**fallback 常值定義為對齊 light 值**——degrade 路徑只保 light，引 components-app 而未引 tokens-app 的消費端**必須釘 `<html data-theme="light">`**。
 - **dark mode 條文沿革**：
   - **舊條文（0.4.x 及以前）**：dark mode 為設計系統非目標功能。
-  - **現行條文（0.5.0 起）**：dark mode 為設計系統核心能力，`[data-theme="dark"]` 與 `prefers-color-scheme: dark` 為正式支援狀態（三態，詳下章）。不實作 dark mode 的消費端須在 `<html>` 上釘 `data-theme="light"` 以維持 0.4.x 視覺行為。消費端仍不得自造 `prefers-color-scheme` 樣式——深色一律吃 DS token。
+  - **0.5.0 條文**（元件能力；2026-12-24 起群兆產出一律釘 light，不啟用）：dark mode 為設計系統核心能力，`[data-theme="dark"]` 與 `prefers-color-scheme: dark` 為正式支援狀態（三態，詳下章）。不實作 dark mode 的消費端須在 `<html>` 上釘 `data-theme="light"` 以維持 0.4.x 視覺行為。消費端仍不得自造 `prefers-color-scheme` 樣式——深色一律吃 DS token。
 
 ## Dark mode（0.5.0）
 
