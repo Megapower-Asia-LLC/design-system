@@ -1,5 +1,6 @@
 /* ============================================================
    Document — 列印／PDF 報告文件樣式（opt-in，非品牌門面；0.6.3）
+   螢幕：系統網頁（公司與客戶使用）也可用 .doc-table、.doc-tag（檔內 @media screen 段只改螢幕，列印不受影響）。
    用法：<html data-theme="light"> 並依序載入 megapower.css → document.css；
    用 Chromium（Edge／Chrome）列印成 PDF，A4。
    語意色摘要卡（--success／--info／--warning／--danger）另需 tokens-app.css。
@@ -276,7 +277,7 @@
 /* 序號欄：橘色圓點前綴在文字旁，數字本身走深灰 */
 .doc-table__no { width: 12mm; text-align: center; font-weight: 700; }
 
-/* === 小標籤（分類，非狀態）=== */
+/* === 小標籤（分類、檢查結果；進度狀態用 .status）=== */
 .doc-tag {
   display: inline-block;
   margin-top: 2px;
@@ -284,11 +285,21 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   background: var(--color-bg-soft);
+  color: var(--color-text);
   font-size: 8pt;
   font-weight: 700;
   line-height: 1.6;
 }
 .doc-tag--accent { background: var(--color-primary-soft-bg); border-color: var(--color-primary); }
+
+/* === 螢幕（系統網頁）：表格與小標籤放大到 12px 以上；窄螢幕在 .doc-table-wrap 內橫向捲動 === */
+@media screen {
+  .doc-table { font-size: var(--text-sm); }
+  .doc-tag { font-size: 0.75rem; white-space: nowrap; }
+  .doc-table small, .doc-table .doc-code, .doc-table .doc-note { font-size: 0.75rem; }
+  .doc-table-wrap { overflow-x: auto; }
+  .doc-table-wrap thead th { white-space: nowrap; }
+}
 
 /* === 條列、強調、程式碼、註腳、授權句 === */
 .doc-list { margin: 0 0 var(--space-4); padding: 0; list-style: none; }

@@ -96,10 +96,11 @@ claude.ai 的 `megapower-design` 用同一份 `SKILL.md` 更新，內文的「�
 |---|---|---|
 | megaweb | 來源本身 | `Megapower-Asia-LLC/megaweb` (master) |
 | servicejdc-fixreq | 引用官網 CDN（Aiken 2026-06-26 拍板：megapower.asia 為自家官網、token 走 fragment 已保證安全，自託管理由弱化） | `Megapower-Asia-LLC/servicejdc-fixreq` |
+| PrismSGA | 預計 vendoring 到它的 `static/vendor/megapower/`（尚未完成；Aiken 2026-12-26 指示使用群兆規範） | PrismSGA |
 
-> **§7 vendoring 適用對象**：真正不能連外者——PDF/DOCX/XLSX（離線文件）；上表目前沒有以 vendoring 接入的程式專案。servicejdc 雖含敏感 token 但因 megapower.asia 屬自家網域、改採引用官網，非 vendoring 消費者。
+> **§7 vendoring 適用對象**：真正不能連外者——PDF/DOCX/XLSX（離線文件）；程式專案中只有 PrismSGA 預計以 vendoring 接入（尚未完成）。servicejdc 雖含敏感 token 但因 megapower.asia 屬自家網域、改採引用官網，非 vendoring 消費者。
 >
-> **移出下游**：PrismSGA 與 linedb 自 2026-12-03 起歸為個人專案，應改用 veva-design；其程式尚未在本次改動中遷移。
+> **移出下游**：linedb 自 2026-12-03 起歸為個人專案，應改用 veva-design；其程式尚未遷移。PrismSGA 曾於同日一併移出，2026-12-26 起依 Aiken 指示改回使用群兆規範。
 >
 > **已退役**：MegaQ 與 MegaQuotr（原 quotr-py）已於 2026-12-03 封存退役（Forgejo `aiken/MegaQ`、`aiken/MegaQuotr`，唯讀），不再是下游；原列於此的兩者語意色待收編事項隨之取消。AidRadar 已改用 veva-design，不再是本系統的下游（2026-12-03 查證）。
 
@@ -136,6 +137,8 @@ cp <design-system>/scripts/vendor-brand.mjs scripts/   # 官方範本，依需�
 node scripts/vendor-brand.mjs                            # 產 public/assets/megapower.css + logos/ + vendor.lock.json
 git add public/assets vendor.lock.json scripts/vendor-brand.mjs && git commit -m "chore: vendor 群兆設計系統"
 ```
+PrismSGA 的目的地是 `static/vendor/megapower/`，除了 `megapower.css` 還需要 `document.css`（尚未接入）。
+
 頁面以相對路徑引用 `/assets/megapower.css`、`/assets/logos/...`，CSP 維持 `self-only`。
 
 ### 品牌更新後同步
