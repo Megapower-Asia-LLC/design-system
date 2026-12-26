@@ -342,14 +342,15 @@
 .doc-compare__title { margin: 0 0 var(--space-2); font-size: 12pt; font-weight: 700; }
 .doc-compare__side .doc-list { margin-bottom: 0; }
 
-/* === 步驟流程：橫排格，由深橘到淺橘漸層，格間以 › 連接；格內文字一律深灰（深橘格對比 4.4:1，標題大字粗體） === */
+/* === 步驟流程：橫排格，每格淡橘色塊底加 3px 橘上緣，格間以 › 連接；格內文字一律深灰 === */
 .doc-flow { display: flex; align-items: stretch; margin: 0 0 var(--space-4); padding: 0; list-style: none; }
 .doc-flow__step {
   position: relative;
   flex: 1;
   margin-right: 5mm;
   padding: var(--space-2) var(--space-4);
-  background: var(--color-primary);
+  background: var(--doc-tint-peach);
+  border-top: 3px solid var(--color-primary);
   color: var(--color-text);
   font-size: 9pt;
   break-inside: avoid;
@@ -366,9 +367,6 @@
   line-height: 1;
   color: var(--color-text-muted);
 }
-.doc-flow__step:nth-child(2) { background: color-mix(in srgb, var(--color-primary) 70%, white); }
-.doc-flow__step:nth-child(3) { background: color-mix(in srgb, var(--color-primary) 50%, white); }
-.doc-flow__step:nth-child(4) { background: color-mix(in srgb, var(--color-primary) 20%, white); }
 .doc-flow__no { display: block; font-size: 13pt; font-weight: 700; line-height: 1.3; }
 .doc-flow__title { display: block; font-size: 10pt; font-weight: 700; }
 
