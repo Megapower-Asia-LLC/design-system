@@ -18,14 +18,14 @@ HTML 加一行即可（零安裝、零 build，任何技術棧）：
 
 ## Dark mode（0.5.0 起，三態）
 
-> ⚠ **CDN 消費端行為變更（BREAKING-for-CDN）**：0.5.0 起「跟隨系統」深色**預設開啟**——系統設深色的訪客會自動看到深色版。頁面尚未驗收深色呈現者，請立即釘回亮色（下方逃生口），舊版 CSS 下該屬性是無害 no-op，可提前部署。
+> **群兆的產出一律白底**（Aiken 2026-12-24）：每個頁面都在 `<html>` 寫 `data-theme="light"`。0.5.0 起沒寫的頁面會跟著系統設定切成深色。
 
 三態機制（純 CSS，無 JS 依賴）：
 
 | 狀態 | 條件 | 行為 |
 |------|------|------|
-| 亮色（預設） | 無任何屬性 | 現有樣式，與 0.4 完全一致 |
-| 跟隨系統 | 使用者系統偏好深色 | 自動套 dark token |
+| 亮色（群兆產出用這個） | `<html data-theme="light">` | 永遠白底，不跟系統 |
+| 跟隨系統 | 沒寫 `data-theme`，且使用者系統偏好深色 | 自動套 dark token |
 | 手動指定 | `<html data-theme="dark">` 或 `"light"` | 勝過系統偏好（雙向） |
 
 **逃生口（釘回亮色）**：`<html data-theme="light">`——整站永遠亮色，不跟系統。
@@ -68,7 +68,7 @@ HTML 加一行即可（零安裝、零 build，任何技術棧）：
 純靜態頁直接 link 上面的 CSS 即可；需要在 build 階段使用 token 的專案，可把本 repo 當套件安裝——**git 依賴 + semver tag 釘版，免 publish、免註冊 registry**：
 
 ```bash
-npm install "github:Megapower-Asia-LLC/design-system#semver:^0.5"
+npm install "github:Megapower-Asia-LLC/design-system#semver:^0.7"
 ```
 
 之後 `npm update` 只會升到相容版（不會直接吃 main 最新 commit）；緊急回滾把依賴改成 `#semver:0.x.y` 釘指定版。**lockfile 必須 commit、CI 一律 `npm ci`**，semver 治理才有效。
