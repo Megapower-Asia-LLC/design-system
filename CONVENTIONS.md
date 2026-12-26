@@ -137,7 +137,7 @@
 
 ## 列印／PDF 報告文件 `document.css`（opt-in，0.6.3）
 
-給評估報告、架構說明等 A4 列印文件。載入順序：`megapower.css` →（要用語意色摘要卡才加）`tokens-app.css` → `document.css`；`<html data-theme="light">`；用 Edge／Chrome 列印成 PDF。文件標題寫在頁首右側槽（`.doc-header__meta`），頁尾只有右下頁碼。範例見 design-system repo 的 `examples/document-report*.html`。
+給評估報告、架構說明等 A4 列印文件。載入順序：`megapower.css` →（要用語意色摘要卡才加）`tokens-app.css` → `document.css`；`<html data-theme="light">`；用 Edge／Chrome 列印成 PDF。內部網頁也可在螢幕上用 `.doc-table` 與 `.doc-tag`（同樣的載入順序）：螢幕字級為表格 14px、小標籤 12px，表格外包 `<div class="doc-table-wrap">` 即可在窄螢幕橫向捲動；列印樣式不受影響。檢查結果四值：`✓ 有`、`✕ 缺`（加 `.doc-tag--accent`）、`⊘ 不適用`、`○ 無資料`，一律是 `.doc-tag`，和 `.status` 進度狀態分開。文件標題寫在頁首右側槽（`.doc-header__meta`），頁尾只有右下頁碼。範例見 design-system repo 的 `examples/document-report*.html`。
 
 | 固定（品牌與整體結構） | 可自由組合（皆為可選修飾 class，可混搭） |
 |---|---|
