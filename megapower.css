@@ -1,4 +1,4 @@
-/* Megapower Design System — content sha256:0e8005100dd5 — generated 2026-08-14T10:25:24.272Z (父層 HEAD 35ebb7a，非本檔最終歸屬 commit) — 勿手改；改 src/styles 後執行 scripts/gen-ds.mjs 重新產生 */
+/* Megapower Design System — content sha256:6a0d9517bd2a — generated 2026-12-27T02:10:35.533Z (父層 HEAD 31f1bcb，非本檔最終歸屬 commit) — 勿手改；改 src/styles 後執行 scripts/gen-ds.mjs 重新產生 */
 @layer mp-tokens, mp-components;
 
 /* @layer 結構（0.5.0 dark mode）：token 全數在 mp-tokens 層——unlayered 消費端覆寫恆勝，
@@ -61,6 +61,7 @@
   --text-base:       1rem;
   --text-lg:         1.125rem;
   --text-xl:         1.25rem;
+  --text-btn-primary: 1.1875rem;  /* 19px：主要按鈕，配粗體（白字壓橘底達大字對比門檻） */
   --text-display-md: clamp(1.5rem, 3vw, 2.25rem);
   --text-display-lg: clamp(2rem, 4vw, 3.25rem);
 
@@ -273,6 +274,15 @@ button {
   background: var(--color-primary);
   color: #fff;
   border-color: var(--color-primary);
+  font-size: var(--text-btn-primary);
+  font-weight: 700;
+  /* 放得下就維持單行；長文案在窄處換行，不撐破版面 */
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+@media (max-width: 768px) {
+  .btn--primary.btn--lg { padding-inline: var(--space-4); }
 }
 .btn--primary:hover:not(:disabled) {
   background: var(--color-primary-hover);
