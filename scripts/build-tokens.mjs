@@ -104,7 +104,7 @@ const color = {
   surfaceInverse: 'color-surface-inverse', bgHover: 'color-bg-hover',
   inputBg: 'color-input-bg', borderInput: 'color-border-input',
 };
-const fontSize = { sm: 'text-sm', base: 'text-base', lg: 'text-lg', xl: 'text-xl', displayMd: 'text-display-md', displayLg: 'text-display-lg' };
+const fontSize = { sm: 'text-sm', base: 'text-base', lg: 'text-lg', xl: 'text-xl', btnPrimary: 'text-btn-primary', displayMd: 'text-display-md', displayLg: 'text-display-lg' };
 const space = { 2: 'space-2', 4: 'space-4', 6: 'space-6', 8: 'space-8', 12: 'space-12' };
 const maxWidth = { content: 'max-width-content', narrow: 'max-width-narrow' };
 const radius = { sm: 'radius-sm', md: 'radius-md', lg: 'radius-lg', full: 'radius-full' };

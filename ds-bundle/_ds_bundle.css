@@ -125,6 +125,15 @@ button {
   background: var(--color-primary);
   color: #fff;
   border-color: var(--color-primary);
+  font-size: var(--text-btn-primary);
+  font-weight: 700;
+  /* 放得下就維持單行；長文案在窄處換行，不撐破版面 */
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+@media (max-width: 768px) {
+  .btn--primary.btn--lg { padding-inline: var(--space-4); }
 }
 .btn--primary:hover:not(:disabled) {
   background: var(--color-primary-hover);

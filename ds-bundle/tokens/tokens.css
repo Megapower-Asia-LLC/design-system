@@ -58,6 +58,7 @@
   --text-base:       1rem;
   --text-lg:         1.125rem;
   --text-xl:         1.25rem;
+  --text-btn-primary: 1.1875rem;  /* 19px：主要按鈕，配粗體（白字壓橘底達大字對比門檻） */
   --text-display-md: clamp(1.5rem, 3vw, 2.25rem);
   --text-display-lg: clamp(2rem, 4vw, 3.25rem);
 

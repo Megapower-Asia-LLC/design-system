@@ -32,6 +32,7 @@ export const fontSize = {
   "base": "1rem",
   "lg": "1.125rem",
   "xl": "1.25rem",
+  "btnPrimary": "1.1875rem",
   "displayMd": "clamp(1.5rem, 3vw, 2.25rem)",
   "displayLg": "clamp(2rem, 4vw, 3.25rem)",
 };
